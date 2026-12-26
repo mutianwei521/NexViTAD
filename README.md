@@ -283,7 +283,7 @@ If you use NexViTAD in your work, please cite the preprint:
 }
 ```
 
-The re-evaluation and the production-data study are described in *“Reference-library coverage, purity and currency limit few-shot cross-domain defect detection in production”* (preprint; arXiv identifier to be added).
+The re-evaluation and the production-data study are described in *“Reference-library coverage, purity and currency limit few-shot cross-domain defect detection on a production line”* (preprint; arXiv identifier to be added).
 
 ## Acknowledgements
 
