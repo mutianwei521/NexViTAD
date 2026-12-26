@@ -1,0 +1,19 @@
+[A-C] logistic regression, normal (0) vs defect (1), DINOv2 global features, 5-fold CV
+  A. all crops                                               n= 35980 (pos 19749)  AUROC 0.995
+  B. legacy defect crops only                                n= 29604 (pos 13373)  AUROC 0.998
+  C. timestamped defect crops only                           n= 22607 (pos 6376)  AUROC 0.998
+[E] crops whose GT box covers <= 1% of the image (the defect cannot explain global separability)
+  E. tiny-defect crops only                                  n= 18834 (pos 2603)  AUROC 0.993
+[D] low-level statistics (median over images): brightness, contrast, sharpness, R/G/B means
+  normal              [59.2 34.4 10.7 77.8 55.2 47. ] | size med 304
+  defect legacy       [66.1 36.8  8.7 86.3 64.2 46.2] | size med 259
+  defect timestamped  [66.6 50.8  6.5 84.2 67.  49.1] | size med 248
+  JPEG luma quant table first coefficient of defect crops (most common): [(8, 1160)]
+[F] normals re-encoded as JPEG in memory (quality 75 / 90), features recomputed
+  F. 4000 vs 4000, originals (BMP normal / JPG defect)       n=  8000 (pos 4000)  AUROC 0.998
+  F. normals re-encoded JPEG q=75                            n=  8000 (pos 4000)  AUROC 0.994
+  F. 4000 vs 4000, originals (BMP normal / JPG defect)       n=  8000 (pos 4000)  AUROC 0.998
+  F. normals re-encoded JPEG q=90                            n=  8000 (pos 4000)  AUROC 0.995
+[G] is the normal set internally shifted? original folder train vs val/test
+  G. normal train folder vs normal val+test folders (2000 vs 2000) n=  4000 (pos 2000)  AUROC 0.495
+defect class x original split: {'掉油墨': {'train': 3135, 'test': 374, 'val': 394}, '金面划伤': {'test': 435, 'train': 3312, 'val': 422}, '露铜': {'train': 1592, 'val': 193, 'test': 205}, '金面脏污': {'train': 3126, 'test': 411, 'val': 365}, '板面粘胶': {'train': 1463, 'val': 185, 'test': 184}, '保护膜偏位': {'train': 1508, 'test': 208, 'val': 193}, '补强偏位': {'test': 208, 'train': 1646, 'val': 190}}

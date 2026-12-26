@@ -1,0 +1,77 @@
+# Changes made to the research code for this release
+
+Only paths and command-line handling were changed; no numerical code was touched.
+
+- import os: 1
+- hub cache folder from TORCH_HUB_DIR: 1
+- DINOv2 loading function load_dinov2_vits14() added
+- hub cache folder: the line moved to the top of dinov2Projection.py: 1
+- DINOv2 loading through dinov2Projection.load_dinov2_vits14(): 2
+- hub cache folder: the line moved to the top of dinov2Projection.py: 1
+- DINOv2 loading through dinov2Projection.load_dinov2_vits14(): 2
+- hub cache folder: the line moved to the top of dinov2Projection.py: 1
+- DINOv2 loading through dinov2Projection.load_dinov2_vits14(): 2
+- hub cache folder: the line moved to the top of dinov2Projection.py: 1
+- DINOv2 loading through dinov2Projection.load_dinov2_vits14(): 2
+- hub cache folder: the line moved to the top of dinov2Projection.py: 1
+- DINOv2 loading through dinov2Projection.load_dinov2_vits14(): 2
+- VisA root in the training driver: 2
+- category listing from the VisA root: 1
+- VisA root from the environment: 1
+- hub cache folder: the line moved to the top of dinov2Projection.py: 1
+- DINOv2 loading through dinov2Projection.load_dinov2_vits14(): 1
+- unused import of POT: 1
+- import argparse: 1
+- command-line arguments of main(): 1
+- fixed prototype count: 1
+- fixed memory bank size: 1
+- test images: 1
+- test masks: 1
+- memory images: 1
+- checkpoint path: 1
+- output folder: 1
+- enable the entry point: 1
+- hub cache folder: the line moved to the top of dinov2Projection.py: 1
+- DINOv2 loading through dinov2Projection.load_dinov2_vits14(): 1
+- unused import of POT: 1
+- import argparse: 1
+- command-line arguments of main(): 1
+- fixed prototype count: 1
+- fixed memory bank size: 1
+- TODO comment: 1
+- hard-coded target object: 1
+- test images: 1
+- test masks: 1
+- memory images: 1
+- VisA roots from the environment: 1
+- checkpoint path: 1
+- output folder: 1
+- enable the entry point: 1
+- hub cache folder: the line moved to the top of dinov2Projection.py: 1
+- DINOv2 loading through dinov2Projection.load_dinov2_vits14(): 1
+- checkpoint folder: 1
+- output folder: 1
+- import sys: 1
+- hub cache folder: the line moved to the top of dinov2Projection.py: 1
+- DINOv2 loading through dinov2Projection.load_dinov2_vits14(): 1
+- checkpoint folder: 1
+- output folder: 1
+- import sys: 1
+- hub cache folder: the line moved to the top of dinov2Projection.py: 1
+- DINOv2 loading through dinov2Projection.load_dinov2_vits14(): 1
+- checkpoint folder: 1
+- output folder: 1
+- import sys: 1
+- VisA root (anomaly images and masks): 2
+- VisA root (normal images): 1
+- VisA roots from the environment: 1
+- hub cache folder: the line moved to the top of dinov2Projection.py: 1
+- DINOv2 loading through dinov2Projection.load_dinov2_vits14(): 1
+- checkpoint folder: 1
+- output folder: 1
+- import sys: 1
+- hub cache folder: the line moved to the top of dinov2Projection.py: 1
+- DINOv2 loading through dinov2Projection.load_dinov2_vits14(): 1
+- checkpoint folder: 1
+- output folder: 1
+- import sys: 1

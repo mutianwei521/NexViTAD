@@ -1,0 +1,32 @@
+# data (see "Data preparation" in the README) - MVTec-AD and VisA are distributed by their owners
+dataset/
+VisA_modifed/
+
+# encoder weights and trained checkpoints (see "Encoder weights" in the README)
+checkpoints/
+facebookresearch_dinov2_main/
+*.pth
+*.pt
+*.ckpt
+
+# outputs of the training, evaluation and visualisation scripts
+outputs*/
+
+# caches and outputs of the re-evaluation (the result files *.json / *.csv of evaluation/results and evaluation/fpc are kept)
+evaluation/fpc/cache_*/
+evaluation/fpc/*.log
+evaluation/fpc/*.npz
+evaluation/fpc/pairing_*.csv
+evaluation/hiera_huge_224_model_state.pth
+evaluation/paper/build/
+evaluation/paper/figures/
+evaluation/paper/tables/
+
+# the production crops of the follow-up study are not public (available on request, with the permission of the company)
+实际缺陷图像/
+
+# Python
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+*.egg-info/

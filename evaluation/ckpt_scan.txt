@@ -1,0 +1,204 @@
+202 checkpoints
+06-01 23:05 outputs\final_model.pth | targets 0 | held-out bottle,cable,capsule,carpet,hazelnut,leather,metal_nut,pill,tile,toothbrush,transistor,wood | {'adapters': 4} | MB 138
+06-03 23:13 outputs_traverse\training_20250603_222034\final_model.pth | targets 8 | held-out cable,hazelnut,pill,transistor | {'adapters': 4, 'decoders': 8} | MB 356
+06-04 02:23 outputs_traverse\training_20250603_232322\final_model.pth | targets 8 | held-out cable,carpet,metal_nut,toothbrush | {'adapters': 4, 'decoders': 8} | MB 356
+06-04 05:34 outputs_traverse\training_20250604_023325\final_model.pth | targets 8 | held-out carpet,metal_nut,toothbrush,wood | {'adapters': 4, 'decoders': 8} | MB 356
+06-04 08:05 outputs_traverse\training_20250604_054444\final_model.pth | targets 8 | held-out cable,metal_nut,tile,wood | {'adapters': 4, 'decoders': 8} | MB 356
+06-04 10:29 outputs_traverse\training_20250604_081430\final_model.pth | targets 8 | held-out bottle,pill,toothbrush,wood | {'adapters': 4, 'decoders': 8} | MB 356
+06-04 12:23 outputs_traverse\training_20250604_103557\final_model.pth | targets 8 | held-out cable,leather,metal_nut,toothbrush | {'adapters': 4, 'decoders': 8} | MB 356
+06-04 13:37 outputs_traverse\training_20250604_122836\final_model.pth | targets 8 | held-out cable,hazelnut,metal_nut,tile | {'adapters': 4, 'decoders': 8} | MB 356
+06-04 14:53 outputs_traverse\training_20250604_134314\final_model.pth | targets 8 | held-out bottle,capsule,metal_nut,pill | {'adapters': 4, 'decoders': 8} | MB 356
+06-04 16:14 outputs_traverse\training_20250604_145808\final_model.pth | targets 8 | held-out bottle,cable,capsule,metal_nut | {'adapters': 4, 'decoders': 8} | MB 356
+06-04 17:32 outputs_traverse\training_20250604_161949\final_model.pth | targets 8 | held-out carpet,hazelnut,pill,transistor | {'adapters': 4, 'decoders': 8} | MB 356
+06-04 19:14 outputs_traverse\training_20250604_173807\final_model.pth | targets 8 | held-out capsule,metal_nut,pill,toothbrush | {'adapters': 4, 'decoders': 8} | MB 356
+06-04 20:34 outputs_traverse\training_20250604_192120\final_model.pth | targets 8 | held-out carpet,pill,tile,wood | {'adapters': 4, 'decoders': 8} | MB 356
+06-04 22:22 outputs_traverse\training_20250604_203940\final_model.pth | targets 8 | held-out leather,pill,tile,toothbrush | {'adapters': 4, 'decoders': 8} | MB 356
+06-04 23:48 outputs_traverse\training_20250604_222840\final_model.pth | targets 8 | held-out cable,leather,pill,transistor | {'adapters': 4, 'decoders': 8} | MB 356
+06-05 01:15 outputs_traverse\training_20250604_235505\final_model.pth | targets 8 | held-out carpet,leather,tile,transistor | {'adapters': 4, 'decoders': 8} | MB 356
+06-05 02:41 outputs_traverse\training_20250605_012153\final_model.pth | targets 8 | held-out capsule,metal_nut,pill,transistor | {'adapters': 4, 'decoders': 8} | MB 356
+06-05 04:30 outputs_traverse\training_20250605_024727\final_model.pth | targets 8 | held-out bottle,leather,tile,toothbrush | {'adapters': 4, 'decoders': 8} | MB 356
+06-05 05:57 outputs_traverse\training_20250605_043752\final_model.pth | targets 8 | held-out bottle,leather,pill,tile | {'adapters': 4, 'decoders': 8} | MB 356
+06-05 07:23 outputs_traverse\training_20250605_060309\final_model.pth | targets 8 | held-out bottle,metal_nut,pill,wood | {'adapters': 4, 'decoders': 8} | MB 356
+06-05 08:49 outputs_traverse\training_20250605_072914\final_model.pth | targets 8 | held-out bottle,carpet,metal_nut,tile | {'adapters': 4, 'decoders': 8} | MB 356
+06-05 10:45 outputs_traverse\training_20250605_085522\final_model.pth | targets 9 | held-out leather,pill,tile | {'adapters': 4, 'decoders': 9} | MB 400
+06-05 13:59 outputs_traverse\training_20250605_105325\final_model.pth | targets 9 | held-out hazelnut,toothbrush,wood | {'adapters': 4, 'decoders': 9} | MB 400
+06-05 16:03 outputs_traverse\training_20250605_140924\final_model.pth | targets 9 | held-out bottle,transistor,wood | {'adapters': 4, 'decoders': 9} | MB 400
+06-05 19:25 outputs_traverse\training_20250605_161730\final_model.pth | targets 9 | held-out tile,toothbrush,transistor | {'adapters': 4, 'decoders': 9} | MB 400
+06-05 21:26 outputs_traverse\training_20250605_193540\final_model.pth | targets 9 | held-out bottle,cable,pill | {'adapters': 4, 'decoders': 9} | MB 400
+06-05 23:35 outputs_traverse\training_20250605_213530\final_model.pth | targets 9 | held-out metal_nut,transistor,wood | {'adapters': 4, 'decoders': 9} | MB 400
+06-06 03:09 outputs_traverse\training_20250605_235521\final_model.pth | targets 9 | held-out tile,toothbrush,wood | {'adapters': 4, 'decoders': 9} | MB 400
+06-06 06:04 outputs_traverse\training_20250606_032133\final_model.pth | targets 9 | held-out cable,metal_nut,tile | {'adapters': 4, 'decoders': 9} | MB 400
+06-06 09:24 outputs_traverse\training_20250606_061604\final_model.pth | targets 9 | held-out carpet,toothbrush,wood | {'adapters': 4, 'decoders': 9} | MB 400
+06-06 12:55 outputs_traverse\training_20250606_093611\final_model.pth | targets 9 | held-out carpet,hazelnut,toothbrush | {'adapters': 4, 'decoders': 9} | MB 400
+06-06 15:03 outputs_traverse\training_20250606_130426\final_model.pth | targets 9 | held-out capsule,leather,pill | {'adapters': 4, 'decoders': 9} | MB 400
+06-06 16:55 outputs_traverse\training_20250606_151158\final_model.pth | targets 9 | held-out cable,capsule,tile | {'adapters': 4, 'decoders': 9} | MB 400
+06-06 19:07 outputs_traverse\training_20250606_170336\final_model.pth | targets 9 | held-out cable,tile,toothbrush | {'adapters': 4, 'decoders': 9} | MB 400
+06-06 20:52 outputs_traverse\training_20250606_191606\final_model.pth | targets 9 | held-out carpet,leather,pill | {'adapters': 4, 'decoders': 9} | MB 400
+06-06 23:03 outputs_traverse\training_20250606_205947\final_model.pth | targets 9 | held-out bottle,leather,toothbrush | {'adapters': 4, 'decoders': 9} | MB 400
+06-07 01:04 outputs_traverse\training_20250606_231150\final_model.pth | targets 9 | held-out capsule,carpet,tile | {'adapters': 4, 'decoders': 9} | MB 400
+06-07 03:16 outputs_traverse\training_20250607_011201\final_model.pth | targets 9 | held-out bottle,toothbrush,wood | {'adapters': 4, 'decoders': 9} | MB 400
+06-07 04:59 outputs_traverse\training_20250607_032450\final_model.pth | targets 9 | held-out cable,carpet,hazelnut | {'adapters': 4, 'decoders': 9} | MB 400
+06-07 06:43 outputs_traverse\training_20250607_050709\final_model.pth | targets 9 | held-out hazelnut,pill,tile | {'adapters': 4, 'decoders': 9} | MB 400
+06-07 08:25 outputs_traverse\training_20250607_065053\final_model.pth | targets 9 | held-out capsule,hazelnut,wood | {'adapters': 4, 'decoders': 9} | MB 400
+06-07 10:15 outputs_traverse\training_20250607_083356\final_model.pth | targets 10 | held-out bottle,pill | {'adapters': 4, 'decoders': 10} | MB 444
+06-07 13:31 outputs_traverse\training_20250607_102506\final_model.pth | targets 10 | held-out bottle,tile | {'adapters': 4, 'decoders': 10} | MB 444
+06-07 17:07 outputs_traverse\training_20250607_134009\final_model.pth | targets 10 | held-out bottle,toothbrush | {'adapters': 4, 'decoders': 10} | MB 444
+06-08 01:35 outputs_traverse1\training_20250608_004010\final_model.pth | targets 11 | held-out bottle | {'adapters': 4, 'decoders': 12} | MB 532
+06-08 04:39 outputs_traverse1\training_20250608_015458\final_model.pth | targets 11 | held-out cable | {'adapters': 4, 'decoders': 12} | MB 532
+06-08 07:36 outputs_traverse1\training_20250608_045142\final_model.pth | targets 11 | held-out capsule | {'adapters': 4, 'decoders': 12} | MB 532
+06-08 10:33 outputs_traverse1\training_20250608_074826\final_model.pth | targets 11 | held-out carpet | {'adapters': 4, 'decoders': 12} | MB 532
+06-08 14:36 outputs_traverse1\training_20250608_104705\final_model.pth | targets 11 | held-out hazelnut | {'adapters': 4, 'decoders': 12} | MB 532
+06-08 18:06 outputs_traverse1\training_20250608_145110\final_model.pth | targets 11 | held-out leather | {'adapters': 4, 'decoders': 12} | MB 532
+06-08 21:03 outputs_traverse1\training_20250608_181758\final_model.pth | targets 11 | held-out metal_nut | {'adapters': 4, 'decoders': 12} | MB 532
+06-09 00:10 outputs_traverse1\training_20250608_211537\final_model.pth | targets 11 | held-out pill | {'adapters': 4, 'decoders': 12} | MB 532
+06-09 03:09 outputs_traverse1\training_20250609_002219\final_model.pth | targets 11 | held-out tile | {'adapters': 4, 'decoders': 12} | MB 532
+06-09 06:08 outputs_traverse1\training_20250609_032124\final_model.pth | targets 11 | held-out toothbrush | {'adapters': 4, 'decoders': 12} | MB 532
+06-09 09:07 outputs_traverse1\training_20250609_062102\final_model.pth | targets 11 | held-out transistor | {'adapters': 4, 'decoders': 12} | MB 532
+06-09 12:03 outputs_traverse1\training_20250609_092029\final_model.pth | targets 11 | held-out wood | {'adapters': 4, 'decoders': 12} | MB 532
+06-09 17:03 outputs_traverse3\training_20250609_161150\final_model.pth | targets 8 | held-out bottle,leather,pill,transistor | {'adapters': 4, 'decoders': 8, 'semi_decoders': 3} | MB 490
+06-09 19:19 outputs_traverse3\training_20250609_171443\final_model.pth | targets 8 | held-out bottle,hazelnut,toothbrush,wood | {'adapters': 4, 'decoders': 8, 'semi_decoders': 3} | MB 490
+06-12 12:28 outputs_traverse2_single_decoder\mvtec_combinations\combination_1_size_8\final_model.pth | targets 8 | held-out carpet,leather,pill,wood | {'adapters': 4} | MB 51
+06-12 12:28 outputs_traverse2_single_decoder\training_20250612_115117\final_model.pth | targets 8 | held-out carpet,leather,pill,wood | {'adapters': 4} | MB 51
+06-12 13:06 outputs_traverse2_single_decoder\mvtec_combinations\combination_2_size_8\final_model.pth | targets 8 | held-out capsule,carpet,pill,transistor | {'adapters': 4} | MB 51
+06-12 13:06 outputs_traverse2_single_decoder\training_20250612_123007\final_model.pth | targets 8 | held-out capsule,carpet,pill,transistor | {'adapters': 4} | MB 51
+06-12 13:45 outputs_traverse2_single_decoder\mvtec_combinations\combination_3_size_8\final_model.pth | targets 8 | held-out capsule,pill,tile,transistor | {'adapters': 4} | MB 51
+06-12 13:45 outputs_traverse2_single_decoder\training_20250612_130817\final_model.pth | targets 8 | held-out capsule,pill,tile,transistor | {'adapters': 4} | MB 51
+06-12 14:23 outputs_traverse2_single_decoder\training_20250612_134721\final_model.pth | targets 8 | held-out bottle,capsule,tile,wood | {'adapters': 4} | MB 51
+06-12 14:23 outputs_traverse2_single_decoder\mvtec_combinations\combination_4_size_8\final_model.pth | targets 8 | held-out bottle,capsule,tile,wood | {'adapters': 4} | MB 51
+06-12 15:01 outputs_traverse2_single_decoder\training_20250612_142609\final_model.pth | targets 8 | held-out carpet,pill,transistor,wood | {'adapters': 4} | MB 51
+06-12 15:01 outputs_traverse2_single_decoder\mvtec_combinations\combination_5_size_8\final_model.pth | targets 8 | held-out carpet,pill,transistor,wood | {'adapters': 4} | MB 51
+06-12 15:52 outputs_traverse2_single_decoder\mvtec_combinations\combination_6_size_8\final_model.pth | targets 8 | held-out bottle,capsule,pill,toothbrush | {'adapters': 4} | MB 51
+06-12 15:52 outputs_traverse2_single_decoder\training_20250612_150408\final_model.pth | targets 8 | held-out bottle,capsule,pill,toothbrush | {'adapters': 4} | MB 51
+06-12 16:30 outputs_traverse2_single_decoder\training_20250612_155458\final_model.pth | targets 8 | held-out bottle,cable,hazelnut,transistor | {'adapters': 4} | MB 51
+06-12 16:30 outputs_traverse2_single_decoder\mvtec_combinations\combination_7_size_8\final_model.pth | targets 8 | held-out bottle,cable,hazelnut,transistor | {'adapters': 4} | MB 51
+06-12 17:44 outputs_traverse2_single_decoder\mvtec_combinations\combination_8_size_8\final_model.pth | targets 8 | held-out bottle,tile,toothbrush,transistor | {'adapters': 4} | MB 51
+06-12 17:44 outputs_traverse2_single_decoder\training_20250612_163234\final_model.pth | targets 8 | held-out bottle,tile,toothbrush,transistor | {'adapters': 4} | MB 51
+06-12 18:24 outputs_traverse2_single_decoder\training_20250612_174742\final_model.pth | targets 8 | held-out pill,tile,transistor,wood | {'adapters': 4} | MB 51
+06-12 18:24 outputs_traverse2_single_decoder\mvtec_combinations\combination_9_size_8\final_model.pth | targets 8 | held-out pill,tile,transistor,wood | {'adapters': 4} | MB 51
+06-12 19:14 outputs_traverse2_single_decoder\mvtec_combinations\combination_10_size_8\final_model.pth | targets 8 | held-out cable,metal_nut,toothbrush,wood | {'adapters': 4} | MB 51
+06-12 19:14 outputs_traverse2_single_decoder\training_20250612_182703\final_model.pth | targets 8 | held-out cable,metal_nut,toothbrush,wood | {'adapters': 4} | MB 51
+06-12 19:51 outputs_traverse2_single_decoder\training_20250612_191644\final_model.pth | targets 8 | held-out cable,hazelnut,tile,transistor | {'adapters': 4} | MB 51
+06-12 19:51 outputs_traverse2_single_decoder\mvtec_combinations\combination_11_size_8\final_model.pth | targets 8 | held-out cable,hazelnut,tile,transistor | {'adapters': 4} | MB 51
+06-12 20:29 outputs_traverse2_single_decoder\mvtec_combinations\combination_12_size_8\final_model.pth | targets 8 | held-out bottle,hazelnut,leather,pill | {'adapters': 4} | MB 51
+06-12 20:29 outputs_traverse2_single_decoder\training_20250612_195334\final_model.pth | targets 8 | held-out bottle,hazelnut,leather,pill | {'adapters': 4} | MB 51
+06-12 21:07 outputs_traverse2_single_decoder\training_20250612_203101\final_model.pth | targets 8 | held-out capsule,carpet,metal_nut,pill | {'adapters': 4} | MB 51
+06-12 21:07 outputs_traverse2_single_decoder\mvtec_combinations\combination_13_size_8\final_model.pth | targets 8 | held-out capsule,carpet,metal_nut,pill | {'adapters': 4} | MB 51
+06-12 22:18 outputs_traverse2_single_decoder\training_20250612_210902\final_model.pth | targets 8 | held-out bottle,capsule,toothbrush,transistor | {'adapters': 4} | MB 51
+06-12 22:18 outputs_traverse2_single_decoder\mvtec_combinations\combination_14_size_8\final_model.pth | targets 8 | held-out bottle,capsule,toothbrush,transistor | {'adapters': 4} | MB 51
+06-12 22:58 outputs_traverse2_single_decoder\training_20250612_222046\final_model.pth | targets 8 | held-out capsule,leather,metal_nut,transistor | {'adapters': 4} | MB 51
+06-12 22:58 outputs_traverse2_single_decoder\mvtec_combinations\combination_15_size_8\final_model.pth | targets 8 | held-out capsule,leather,metal_nut,transistor | {'adapters': 4} | MB 51
+06-12 23:36 outputs_traverse2_single_decoder\training_20250612_230020\final_model.pth | targets 8 | held-out hazelnut,pill,tile,transistor | {'adapters': 4} | MB 51
+06-12 23:36 outputs_traverse2_single_decoder\mvtec_combinations\combination_16_size_8\final_model.pth | targets 8 | held-out hazelnut,pill,tile,transistor | {'adapters': 4} | MB 51
+06-13 00:26 outputs_traverse2_single_decoder\training_20250612_233904\final_model.pth | targets 8 | held-out cable,tile,toothbrush,wood | {'adapters': 4} | MB 51
+06-13 00:26 outputs_traverse2_single_decoder\mvtec_combinations\combination_17_size_8\final_model.pth | targets 8 | held-out cable,tile,toothbrush,wood | {'adapters': 4} | MB 51
+06-13 01:15 outputs_traverse2_single_decoder\training_20250613_002828\final_model.pth | targets 8 | held-out bottle,capsule,toothbrush,wood | {'adapters': 4} | MB 51
+06-13 01:15 outputs_traverse2_single_decoder\mvtec_combinations\combination_18_size_8\final_model.pth | targets 8 | held-out bottle,capsule,toothbrush,wood | {'adapters': 4} | MB 51
+06-13 01:54 outputs_traverse2_single_decoder\training_20250613_011809\final_model.pth | targets 8 | held-out cable,capsule,pill,wood | {'adapters': 4} | MB 51
+06-13 01:54 outputs_traverse2_single_decoder\mvtec_combinations\combination_19_size_8\final_model.pth | targets 8 | held-out cable,capsule,pill,wood | {'adapters': 4} | MB 51
+06-13 02:32 outputs_traverse2_single_decoder\mvtec_combinations\combination_20_size_8\final_model.pth | targets 8 | held-out capsule,hazelnut,leather,pill | {'adapters': 4} | MB 51
+06-13 02:32 outputs_traverse2_single_decoder\training_20250613_015558\final_model.pth | targets 8 | held-out capsule,hazelnut,leather,pill | {'adapters': 4} | MB 51
+06-13 03:14 outputs_traverse2_single_decoder\training_20250613_023353\final_model.pth | targets 9 | held-out bottle,transistor,wood | {'adapters': 4} | MB 51
+06-13 03:14 outputs_traverse2_single_decoder\mvtec_combinations\combination_1_size_9\final_model.pth | targets 9 | held-out bottle,transistor,wood | {'adapters': 4} | MB 51
+06-13 03:57 outputs_traverse2_single_decoder\mvtec_combinations\combination_2_size_9\final_model.pth | targets 9 | held-out capsule,carpet,hazelnut | {'adapters': 4} | MB 51
+06-13 03:57 outputs_traverse2_single_decoder\training_20250613_031710\final_model.pth | targets 9 | held-out capsule,carpet,hazelnut | {'adapters': 4} | MB 51
+06-13 04:40 outputs_traverse2_single_decoder\mvtec_combinations\combination_3_size_9\final_model.pth | targets 9 | held-out bottle,tile,transistor | {'adapters': 4} | MB 51
+06-13 04:40 outputs_traverse2_single_decoder\training_20250613_035924\final_model.pth | targets 9 | held-out bottle,tile,transistor | {'adapters': 4} | MB 51
+06-13 05:40 outputs_traverse2_single_decoder\training_20250613_044336\final_model.pth | targets 9 | held-out metal_nut,pill,toothbrush | {'adapters': 4} | MB 51
+06-13 05:40 outputs_traverse2_single_decoder\mvtec_combinations\combination_4_size_9\final_model.pth | targets 9 | held-out metal_nut,pill,toothbrush | {'adapters': 4} | MB 51
+06-13 06:22 outputs_traverse2_single_decoder\training_20250613_054239\final_model.pth | targets 9 | held-out cable,carpet,wood | {'adapters': 4} | MB 51
+06-13 06:22 outputs_traverse2_single_decoder\mvtec_combinations\combination_5_size_9\final_model.pth | targets 9 | held-out cable,carpet,wood | {'adapters': 4} | MB 51
+06-13 07:06 outputs_traverse2_single_decoder\mvtec_combinations\combination_6_size_9\final_model.pth | targets 9 | held-out pill,tile,transistor | {'adapters': 4} | MB 51
+06-13 07:06 outputs_traverse2_single_decoder\training_20250613_062449\final_model.pth | targets 9 | held-out pill,tile,transistor | {'adapters': 4} | MB 51
+06-13 08:03 outputs_traverse2_single_decoder\mvtec_combinations\combination_7_size_9\final_model.pth | targets 9 | held-out bottle,leather,toothbrush | {'adapters': 4} | MB 51
+06-13 08:03 outputs_traverse2_single_decoder\training_20250613_070908\final_model.pth | targets 9 | held-out bottle,leather,toothbrush | {'adapters': 4} | MB 51
+06-13 08:48 outputs_traverse2_single_decoder\training_20250613_080600\final_model.pth | targets 9 | held-out leather,pill,tile | {'adapters': 4} | MB 51
+06-13 08:48 outputs_traverse2_single_decoder\mvtec_combinations\combination_8_size_9\final_model.pth | targets 9 | held-out leather,pill,tile | {'adapters': 4} | MB 51
+06-13 09:30 outputs_traverse2_single_decoder\mvtec_combinations\combination_9_size_9\final_model.pth | targets 9 | held-out capsule,leather,transistor | {'adapters': 4} | MB 51
+06-13 09:30 outputs_traverse2_single_decoder\training_20250613_085020\final_model.pth | targets 9 | held-out capsule,leather,transistor | {'adapters': 4} | MB 51
+06-13 10:13 outputs_traverse2_single_decoder\mvtec_combinations\combination_10_size_9\final_model.pth | targets 9 | held-out bottle,cable,hazelnut | {'adapters': 4} | MB 51
+06-13 10:13 outputs_traverse2_single_decoder\training_20250613_093302\final_model.pth | targets 9 | held-out bottle,cable,hazelnut | {'adapters': 4} | MB 51
+06-13 10:57 outputs_traverse2_single_decoder\mvtec_combinations\combination_11_size_9\final_model.pth | targets 9 | held-out leather,tile,transistor | {'adapters': 4} | MB 51
+06-13 10:57 outputs_traverse2_single_decoder\training_20250613_101625\final_model.pth | targets 9 | held-out leather,tile,transistor | {'adapters': 4} | MB 51
+06-13 11:43 outputs_traverse2_single_decoder\mvtec_combinations\combination_12_size_9\final_model.pth | targets 9 | held-out bottle,carpet,metal_nut | {'adapters': 4} | MB 51
+06-13 11:43 outputs_traverse2_single_decoder\training_20250613_105958\final_model.pth | targets 9 | held-out bottle,carpet,metal_nut | {'adapters': 4} | MB 51
+06-13 12:27 outputs_traverse2_single_decoder\mvtec_combinations\combination_13_size_9\final_model.pth | targets 9 | held-out bottle,cable,pill | {'adapters': 4} | MB 51
+06-13 12:27 outputs_traverse2_single_decoder\training_20250613_114618\final_model.pth | targets 9 | held-out bottle,cable,pill | {'adapters': 4} | MB 51
+06-13 13:24 outputs_traverse2_single_decoder\mvtec_combinations\combination_14_size_9\final_model.pth | targets 9 | held-out pill,tile,toothbrush | {'adapters': 4} | MB 51
+06-13 13:24 outputs_traverse2_single_decoder\training_20250613_123012\final_model.pth | targets 9 | held-out pill,tile,toothbrush | {'adapters': 4} | MB 51
+06-13 14:08 outputs_traverse2_single_decoder\training_20250613_132706\final_model.pth | targets 9 | held-out cable,capsule,carpet | {'adapters': 4} | MB 51
+06-13 14:08 outputs_traverse2_single_decoder\mvtec_combinations\combination_15_size_9\final_model.pth | targets 9 | held-out cable,capsule,carpet | {'adapters': 4} | MB 51
+06-13 15:05 outputs_traverse2_single_decoder\mvtec_combinations\combination_16_size_9\final_model.pth | targets 9 | held-out carpet,pill,toothbrush | {'adapters': 4} | MB 51
+06-13 15:05 outputs_traverse2_single_decoder\training_20250613_141018\final_model.pth | targets 9 | held-out carpet,pill,toothbrush | {'adapters': 4} | MB 51
+06-13 16:30 outputs_traverse2_single_decoder\training_20250613_150737\final_model.pth | targets 9 | held-out bottle,toothbrush,transistor | {'adapters': 4} | MB 51
+06-13 16:30 outputs_traverse2_single_decoder\mvtec_combinations\combination_17_size_9\final_model.pth | targets 9 | held-out bottle,toothbrush,transistor | {'adapters': 4} | MB 51
+06-13 17:16 outputs_traverse2_single_decoder\mvtec_combinations\combination_18_size_9\final_model.pth | targets 9 | held-out metal_nut,tile,transistor | {'adapters': 4} | MB 51
+06-13 17:16 outputs_traverse2_single_decoder\training_20250613_163344\final_model.pth | targets 9 | held-out metal_nut,tile,transistor | {'adapters': 4} | MB 51
+06-13 17:59 outputs_traverse2_single_decoder\training_20250613_171914\final_model.pth | targets 9 | held-out cable,hazelnut,pill | {'adapters': 4} | MB 51
+06-13 17:59 outputs_traverse2_single_decoder\mvtec_combinations\combination_19_size_9\final_model.pth | targets 9 | held-out cable,hazelnut,pill | {'adapters': 4} | MB 51
+06-13 18:44 outputs_traverse2_single_decoder\mvtec_combinations\combination_20_size_9\final_model.pth | targets 9 | held-out metal_nut,pill,wood | {'adapters': 4} | MB 51
+06-13 18:44 outputs_traverse2_single_decoder\training_20250613_180207\final_model.pth | targets 9 | held-out metal_nut,pill,wood | {'adapters': 4} | MB 51
+06-13 19:35 outputs_traverse2_single_decoder\mvtec_combinations\combination_1_size_10\final_model.pth | targets 10 | held-out cable,metal_nut | {'adapters': 4} | MB 51
+06-13 19:35 outputs_traverse2_single_decoder\training_20250613_184733\final_model.pth | targets 10 | held-out cable,metal_nut | {'adapters': 4} | MB 51
+06-13 20:22 outputs_traverse2_single_decoder\training_20250613_193800\final_model.pth | targets 10 | held-out carpet,hazelnut | {'adapters': 4} | MB 51
+06-13 20:22 outputs_traverse2_single_decoder\mvtec_combinations\combination_2_size_10\final_model.pth | targets 10 | held-out carpet,hazelnut | {'adapters': 4} | MB 51
+06-13 21:10 outputs_traverse2_single_decoder\training_20250613_202452\final_model.pth | targets 10 | held-out carpet,transistor | {'adapters': 4} | MB 51
+06-13 21:10 outputs_traverse2_single_decoder\mvtec_combinations\combination_3_size_10\final_model.pth | targets 10 | held-out carpet,transistor | {'adapters': 4} | MB 51
+06-13 22:01 outputs_traverse2_single_decoder\mvtec_combinations\combination_4_size_10\final_model.pth | targets 10 | held-out tile,transistor | {'adapters': 4} | MB 51
+06-13 22:01 outputs_traverse2_single_decoder\training_20250613_211326\final_model.pth | targets 10 | held-out tile,transistor | {'adapters': 4} | MB 51
+06-13 22:52 outputs_traverse2_single_decoder\mvtec_combinations\combination_5_size_10\final_model.pth | targets 10 | held-out carpet,tile | {'adapters': 4} | MB 51
+06-13 22:52 outputs_traverse2_single_decoder\training_20250613_220433\final_model.pth | targets 10 | held-out carpet,tile | {'adapters': 4} | MB 51
+06-13 23:57 outputs_traverse2_single_decoder\training_20250613_225518\final_model.pth | targets 10 | held-out carpet,toothbrush | {'adapters': 4} | MB 51
+06-13 23:57 outputs_traverse2_single_decoder\mvtec_combinations\combination_6_size_10\final_model.pth | targets 10 | held-out carpet,toothbrush | {'adapters': 4} | MB 51
+06-14 00:47 outputs_traverse2_single_decoder\training_20250614_000046\final_model.pth | targets 10 | held-out capsule,tile | {'adapters': 4} | MB 51
+06-14 00:47 outputs_traverse2_single_decoder\mvtec_combinations\combination_7_size_10\final_model.pth | targets 10 | held-out capsule,tile | {'adapters': 4} | MB 51
+06-14 01:34 outputs_traverse2_single_decoder\training_20250614_005011\final_model.pth | targets 10 | held-out cable,capsule | {'adapters': 4} | MB 51
+06-14 01:34 outputs_traverse2_single_decoder\mvtec_combinations\combination_8_size_10\final_model.pth | targets 10 | held-out cable,capsule | {'adapters': 4} | MB 51
+06-14 02:21 outputs_traverse2_single_decoder\mvtec_combinations\combination_9_size_10\final_model.pth | targets 10 | held-out capsule,carpet | {'adapters': 4} | MB 51
+06-14 02:21 outputs_traverse2_single_decoder\training_20250614_013704\final_model.pth | targets 10 | held-out capsule,carpet | {'adapters': 4} | MB 51
+06-14 03:09 outputs_traverse2_single_decoder\training_20250614_022404\final_model.pth | targets 10 | held-out carpet,pill | {'adapters': 4} | MB 51
+06-14 03:09 outputs_traverse2_single_decoder\mvtec_combinations\combination_10_size_10\final_model.pth | targets 10 | held-out carpet,pill | {'adapters': 4} | MB 51
+06-14 03:56 outputs_traverse2_single_decoder\mvtec_combinations\combination_11_size_10\final_model.pth | targets 10 | held-out capsule,hazelnut | {'adapters': 4} | MB 51
+06-14 03:56 outputs_traverse2_single_decoder\training_20250614_031209\final_model.pth | targets 10 | held-out capsule,hazelnut | {'adapters': 4} | MB 51
+06-14 04:44 outputs_traverse2_single_decoder\training_20250614_035930\final_model.pth | targets 10 | held-out hazelnut,transistor | {'adapters': 4} | MB 51
+06-14 04:44 outputs_traverse2_single_decoder\mvtec_combinations\combination_12_size_10\final_model.pth | targets 10 | held-out hazelnut,transistor | {'adapters': 4} | MB 51
+06-14 05:33 outputs_traverse2_single_decoder\training_20250614_044704\final_model.pth | targets 10 | held-out bottle,pill | {'adapters': 4} | MB 51
+06-14 05:33 outputs_traverse2_single_decoder\mvtec_combinations\combination_13_size_10\final_model.pth | targets 10 | held-out bottle,pill | {'adapters': 4} | MB 51
+06-14 06:22 outputs_traverse2_single_decoder\training_20250614_053608\final_model.pth | targets 10 | held-out pill,wood | {'adapters': 4} | MB 51
+06-14 06:22 outputs_traverse2_single_decoder\mvtec_combinations\combination_14_size_10\final_model.pth | targets 10 | held-out pill,wood | {'adapters': 4} | MB 51
+06-14 07:10 outputs_traverse2_single_decoder\mvtec_combinations\combination_15_size_10\final_model.pth | targets 10 | held-out bottle,leather | {'adapters': 4} | MB 51
+06-14 07:10 outputs_traverse2_single_decoder\training_20250614_062440\final_model.pth | targets 10 | held-out bottle,leather | {'adapters': 4} | MB 51
+06-14 07:57 outputs_traverse2_single_decoder\mvtec_combinations\combination_16_size_10\final_model.pth | targets 10 | held-out cable,transistor | {'adapters': 4} | MB 51
+06-14 07:57 outputs_traverse2_single_decoder\training_20250614_071254\final_model.pth | targets 10 | held-out cable,transistor | {'adapters': 4} | MB 51
+06-14 08:46 outputs_traverse2_single_decoder\mvtec_combinations\combination_17_size_10\final_model.pth | targets 10 | held-out leather,tile | {'adapters': 4} | MB 51
+06-14 08:46 outputs_traverse2_single_decoder\training_20250614_080026\final_model.pth | targets 10 | held-out leather,tile | {'adapters': 4} | MB 51
+06-14 09:33 outputs_traverse2_single_decoder\training_20250614_084858\final_model.pth | targets 10 | held-out cable,leather | {'adapters': 4} | MB 51
+06-14 09:33 outputs_traverse2_single_decoder\mvtec_combinations\combination_18_size_10\final_model.pth | targets 10 | held-out cable,leather | {'adapters': 4} | MB 51
+06-14 10:35 outputs_traverse2_single_decoder\mvtec_combinations\combination_19_size_10\final_model.pth | targets 10 | held-out cable,toothbrush | {'adapters': 4} | MB 51
+06-14 10:35 outputs_traverse2_single_decoder\training_20250614_093600\final_model.pth | targets 10 | held-out cable,toothbrush | {'adapters': 4} | MB 51
+06-14 11:23 outputs_traverse2_single_decoder\mvtec_combinations\combination_20_size_10\final_model.pth | targets 10 | held-out carpet,metal_nut | {'adapters': 4} | MB 51
+06-14 11:23 outputs_traverse2_single_decoder\training_20250614_103756\final_model.pth | targets 10 | held-out carpet,metal_nut | {'adapters': 4} | MB 51
+06-14 12:16 outputs_traverse2_single_decoder\training_20250614_112637\final_model.pth | targets 11 | held-out carpet | {'adapters': 4} | MB 51
+06-14 12:16 outputs_traverse2_single_decoder\mvtec_combinations\combination_1_size_11\final_model.pth | targets 11 | held-out carpet | {'adapters': 4} | MB 51
+06-14 13:10 outputs_traverse2_single_decoder\training_20250614_121858\final_model.pth | targets 11 | held-out transistor | {'adapters': 4} | MB 51
+06-14 13:10 outputs_traverse2_single_decoder\mvtec_combinations\combination_2_size_11\final_model.pth | targets 11 | held-out transistor | {'adapters': 4} | MB 51
+06-14 14:06 outputs_traverse2_single_decoder\mvtec_combinations\combination_3_size_11\final_model.pth | targets 11 | held-out pill | {'adapters': 4} | MB 51
+06-14 14:06 outputs_traverse2_single_decoder\training_20250614_131408\final_model.pth | targets 11 | held-out pill | {'adapters': 4} | MB 51
+06-14 15:00 outputs_traverse2_single_decoder\mvtec_combinations\combination_4_size_11\final_model.pth | targets 11 | held-out bottle | {'adapters': 4} | MB 51
+06-14 15:00 outputs_traverse2_single_decoder\training_20250614_140919\final_model.pth | targets 11 | held-out bottle | {'adapters': 4} | MB 51
+06-14 16:12 outputs_traverse2_single_decoder\training_20250614_150404\final_model.pth | targets 11 | held-out toothbrush | {'adapters': 4} | MB 51
+06-14 16:12 outputs_traverse2_single_decoder\mvtec_combinations\combination_5_size_11\final_model.pth | targets 11 | held-out toothbrush | {'adapters': 4} | MB 51
+06-14 17:06 outputs_traverse2_single_decoder\training_20250614_161520\final_model.pth | targets 11 | held-out leather | {'adapters': 4} | MB 51
+06-14 17:06 outputs_traverse2_single_decoder\mvtec_combinations\combination_6_size_11\final_model.pth | targets 11 | held-out leather | {'adapters': 4} | MB 51
+06-14 17:59 outputs_traverse2_single_decoder\mvtec_combinations\combination_7_size_11\final_model.pth | targets 11 | held-out capsule | {'adapters': 4} | MB 51
+06-14 17:59 outputs_traverse2_single_decoder\training_20250614_170907\final_model.pth | targets 11 | held-out capsule | {'adapters': 4} | MB 51
+06-14 18:53 outputs_traverse2_single_decoder\training_20250614_180203\final_model.pth | targets 11 | held-out tile | {'adapters': 4} | MB 51
+06-14 18:53 outputs_traverse2_single_decoder\mvtec_combinations\combination_8_size_11\final_model.pth | targets 11 | held-out tile | {'adapters': 4} | MB 51
+06-14 19:50 outputs_traverse2_single_decoder\training_20250614_185619\final_model.pth | targets 11 | held-out cable | {'adapters': 4} | MB 51
+06-14 19:50 outputs_traverse2_single_decoder\mvtec_combinations\combination_9_size_11\final_model.pth | targets 11 | held-out cable | {'adapters': 4} | MB 51
+06-14 20:46 outputs_traverse2_single_decoder\training_20250614_195325\final_model.pth | targets 11 | held-out hazelnut | {'adapters': 4} | MB 51
+06-14 20:46 outputs_traverse2_single_decoder\mvtec_combinations\combination_10_size_11\final_model.pth | targets 11 | held-out hazelnut | {'adapters': 4} | MB 51
+06-14 21:40 outputs_traverse2_single_decoder\training_20250614_204950\final_model.pth | targets 11 | held-out wood | {'adapters': 4} | MB 51
+06-14 21:40 outputs_traverse2_single_decoder\mvtec_combinations\combination_11_size_11\final_model.pth | targets 11 | held-out wood | {'adapters': 4} | MB 51
+06-14 22:35 outputs_traverse2_single_decoder\training_20250614_214315\final_model.pth | targets 11 | held-out metal_nut | {'adapters': 4} | MB 51
+06-14 22:35 outputs_traverse2_single_decoder\mvtec_combinations\combination_12_size_11\final_model.pth | targets 11 | held-out metal_nut | {'adapters': 4} | MB 51
+scan done
