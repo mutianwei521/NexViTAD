@@ -24,11 +24,11 @@ class DinoFeatureProjection(nn.Module):
         projected_dino_3 = self.projection_layer_3(dino_features_resized_3.permute(0, 3, 1, 2))  # Apply 1x1 Conv
         projected_dino_4 = self.projection_layer_4(dino_features_resized_4.permute(0, 3, 1, 2))  # Apply 1x1 Conv
         
-        # 恢复回原始的 [batch_size, height, width, channels] 格式
-        projected_dino_1 = projected_dino_1.permute(0, 2, 3, 1)  # 恢复通道的顺序
-        projected_dino_2 = projected_dino_2.permute(0, 2, 3, 1)  # 恢复通道的顺序
-        projected_dino_3 = projected_dino_3.permute(0, 2, 3, 1)  # 恢复通道的顺序
-        projected_dino_4 = projected_dino_4.permute(0, 2, 3, 1)  # 恢复通道的顺序
+        # back to [batch_size, height, width, channels]
+        projected_dino_1 = projected_dino_1.permute(0, 2, 3, 1)  # back to the channel order
+        projected_dino_2 = projected_dino_2.permute(0, 2, 3, 1)  # back to the channel order
+        projected_dino_3 = projected_dino_3.permute(0, 2, 3, 1)  # back to the channel order
+        projected_dino_4 = projected_dino_4.permute(0, 2, 3, 1)  # back to the channel order
 
         # Return projected features
         return projected_dino_1, projected_dino_2, projected_dino_3, projected_dino_4

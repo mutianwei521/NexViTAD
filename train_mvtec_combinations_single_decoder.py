@@ -7,7 +7,7 @@ from crossDomainTest4_single_decoder import train_and_evaluate
 
 def get_mvtec_categories():
     """
-    获取MVTec数据集中的所有类别
+    List every category of the dataset
     """
     mvtec_dir = "dataset/Train/mvtec_anomaly_detection"
     categories = []
@@ -15,7 +15,7 @@ def get_mvtec_categories():
     for item in os.listdir(mvtec_dir):
         item_path = os.path.join(mvtec_dir, item)
         if os.path.isdir(item_path):
-            # 检查是否包含必要的子目录
+            # check that the required sub-folders exist
             if os.path.exists(os.path.join(item_path, 'images')) and \
                os.path.exists(os.path.join(item_path, 'ground_truth')):
                 categories.append(item)
@@ -24,10 +24,10 @@ def get_mvtec_categories():
 
 def create_target_dirs(categories):
     """
-    为选定的类别创建目标目录列表
-    
+    Create the list of domain folders of the selected categories
+
     Args:
-        categories: 类别名称列表
+        categories: list of category names
     """
     target_dirs = []
     for category in categories:
@@ -38,64 +38,64 @@ def create_target_dirs(categories):
 
 def get_test_categories(all_categories, selected_categories):
     """
-    获取未选择的类别作为测试数据
-    
+    The categories that were not selected serve as test data
+
     Args:
-        all_categories: 所有类别列表
-        selected_categories: 已选择的类别列表
+        all_categories: list of all categories
+        selected_categories: list of the selected categories
     """
     return list(set(all_categories) - set(selected_categories))
 
 def train_all_combinations(show_visualization=True):
     """
-    训练所有可能的类别组合（8-11个类别）
-    
+    Train every combination of categories (8-11 categories)
+
     Args:
-        show_visualization: 是否显示训练过程中的可视化图像
+        show_visualization: whether to show the training images
     """
-    # 获取所有类别
+    # all categories
     all_categories = get_mvtec_categories()
-    print(f"找到 {len(all_categories)} 个类别: {all_categories}")
+    print(f"Found {len(all_categories)} categories: {all_categories}")
     
     if len(all_categories) < 8:
-        print(f"错误：数据集中的类别数量（{len(all_categories)}）少于所需的最小类别数（8）")
+        print(f"Error: the dataset has {len(all_categories)} categories, fewer than the minimum of 8")
         return
     
-    # 创建输出目录
+    # create the output folder
     output_dir = "outputs_traverse2_single_decoder/mvtec_combinations"
     os.makedirs(output_dir, exist_ok=True)
     
-    # 保存所有组合的评估结果
+    # evaluation results of every combination
     all_results = []
     
-    # 对每个组合大小进行训练（8-11个类别）
+    # train for every combination size (8-11 categories)
     for n in range(8, min(12, len(all_categories) + 1)):
-        print(f"\n训练 {n} 个类别的组合...")
+        print(f"\nTraining the combinations of {n} categories...")
         
-        # 获取所有可能的组合
+        # every combination
         all_combinations = list(itertools.combinations(all_categories, n))
-        print(f"共有 {len(all_combinations)} 种组合")
+        print(f"{len(all_combinations)} combinations")
         
-        # 随机选择20种组合（如果总数小于20，则全部选择）
+        # draw 20 combinations at random (all of them if there are fewer)
         num_combinations = min(20, len(all_combinations))
         selected_combinations = random.sample(all_combinations, num_combinations)
-        print(f"随机选择 {num_combinations} 种组合进行训练")
+        print(f"{num_combinations} combinations drawn for training")
         
-        # 训练每个组合
+        # train every combination
         for i, combo in enumerate(selected_combinations):
-            print(f"\n训练组合 {i+1}/{num_combinations}: {combo}")
+            print(f"\nTraining combination {i+1}/{num_combinations}: {combo}")
             
-            # 获取测试类别
+            # test categories
             test_categories = get_test_categories(all_categories, combo)
             
-            # 创建目标目录列表
+            # list of domain folders
             target_dirs = create_target_dirs(combo)
             
-            # 创建组合特定的输出目录
+            # output folder of the combination
             combo_dir = os.path.join(output_dir, f"combination_{i+1}_size_{n}")
             os.makedirs(combo_dir, exist_ok=True)
             
-            # 训练模型
+            # train the model
             try:
                 train_and_evaluate(
                     target_dirs=target_dirs,
@@ -105,7 +105,7 @@ def train_all_combinations(show_visualization=True):
                     show_visualization=show_visualization
                 )
                 
-                # 记录结果
+                # record the result
                 result = {
                     'combination': combo,
                     'size': n,
@@ -113,8 +113,8 @@ def train_all_combinations(show_visualization=True):
                     'test_categories': test_categories
                 }
             except Exception as e:
-                print(f"训练失败: {str(e)}")
-                print("错误详情:")
+                print(f"Training failed: {str(e)}")
+                print("Error details:")
                 print(traceback.format_exc())
                 result = {
                     'combination': combo,
@@ -127,60 +127,60 @@ def train_all_combinations(show_visualization=True):
             
             all_results.append(result)
             
-            # 为每个组合创建单独的总结文件
+            # one summary file per combination
             with open(os.path.join(combo_dir, 'combination_summary.txt'), 'w') as f:
-                f.write(f"组合 {i+1} 训练总结\n")
+                f.write(f"Training summary of combination {i+1}\n")
                 f.write("=" * 50 + "\n\n")
                 
-                f.write(f"组合大小: {n}\n")
-                f.write(f"训练类别: {', '.join(combo)}\n")
-                f.write(f"测试类别: {', '.join(test_categories)}\n\n")
+                f.write(f"Combination size: {n}\n")
+                f.write(f"Training categories: {', '.join(combo)}\n")
+                f.write(f"Test categories: {', '.join(test_categories)}\n\n")
                 
-                f.write(f"状态: {result['status']}\n")
+                f.write(f"Status: {result['status']}\n")
                 if result['status'] == 'failed':
-                    f.write(f"错误: {result['error']}\n")
-                    f.write("错误详情:\n")
+                    f.write(f"Error: {result['error']}\n")
+                    f.write("Error details:\n")
                     f.write(result['traceback'])
                     f.write("\n")
     
-    # 保存总体训练总结
+    # save the overall training summary
     with open(os.path.join(output_dir, 'training_summary.txt'), 'w') as f:
-        f.write("MVTec数据集组合训练总结（8-11个类别）\n")
+        f.write("Training summary of the category combinations (8-11 categories)\n")
         f.write("=" * 50 + "\n\n")
         
-        # 按组合大小分组
+        # group by combination size
         for n in range(11, min(12, len(all_categories) + 1)):
-            f.write(f"\n{n} 个类别的组合:\n")
+            f.write(f"\nCombinations of {n} categories:\n")
             f.write("-" * 30 + "\n")
             
-            # 获取该大小的所有组合
+            # every combination of that size
             size_results = [r for r in all_results if r['size'] == n]
             
-            # 统计成功和失败的数量
+            # count the successes and the failures
             success_count = sum(1 for r in size_results if r['status'] == 'success')
             failed_count = len(size_results) - success_count
             
-            f.write(f"总组合数: {len(size_results)}\n")
-            f.write(f"成功: {success_count}\n")
-            f.write(f"失败: {failed_count}\n\n")
+            f.write(f"Total combinations: {len(size_results)}\n")
+            f.write(f"Succeeded: {success_count}\n")
+            f.write(f"Failed: {failed_count}\n\n")
             
-            # 列出所有组合
+            # list every combination
             for i, result in enumerate(size_results):
-                f.write(f"组合 {i+1}:\n")
-                f.write(f"训练类别: {', '.join(result['combination'])}\n")
-                f.write(f"测试类别: {', '.join(result['test_categories'])}\n")
-                f.write(f"状态: {result['status']}\n")
+                f.write(f"Combination {i+1}:\n")
+                f.write(f"Training categories: {', '.join(result['combination'])}\n")
+                f.write(f"Test categories: {', '.join(result['test_categories'])}\n")
+                f.write(f"Status: {result['status']}\n")
                 if result['status'] == 'failed':
-                    f.write(f"错误: {result['error']}\n")
-                    f.write("错误详情:\n")
+                    f.write(f"Error: {result['error']}\n")
+                    f.write("Error details:\n")
                     f.write(result['traceback'])
                     f.write("\n")
                 f.write("\n")
 
 if __name__ == '__main__':
-    parser = argparse.ArgumentParser(description='训练MVTec数据集的不同类别组合')
+    parser = argparse.ArgumentParser(description='Train the combinations of categories')
     parser.add_argument('--no-visualization', action='store_true',
-                      help='禁用训练过程中的可视化显示')
+                      help='do not show the training images')
     args = parser.parse_args()
     
     # train_all_combinations(show_visualization=not args.no_visualization) 

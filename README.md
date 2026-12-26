@@ -254,6 +254,7 @@ See [`evaluation/README.md`](evaluation/README.md) for the full list of runs, th
 | `hieraAdapter.py` | hierarchical adapter on the four Hiera-H stages |
 | `dinov2Projection.py` | DINOv2 → Hiera channel projection; `load_dinov2_vits14()`; `TORCH_HUB_DIR` |
 | `hieraDecoder.py` | hierarchical decoder (U-Net type) |
+| `run_info.py` | labels of the training summary file of every run (`combination_summary.txt`), read in English and in the original Chinese |
 | `crossDomainTest4.py`, `crossDomainTest4_single_decoder.py` | training and evaluation core: multi-task decoders / one shared decoder |
 | `crossDomainTest5.py`, `crossDomainTest6.py` | the same with the pseudo-labelling head, for one / several unlabelled targets |
 | `crossDomainTestVisa.py` | the core for VisA objects |
@@ -265,7 +266,7 @@ See [`evaluation/README.md`](evaluation/README.md) for the full list of runs, th
 | `clean_mvtec_dataset.py` | the helper that produced the original MVTec-AD copy (superseded by `prepare_data.py`) |
 | `evaluation/` | re-evaluation and production-data study: scripts, result files, numbers of the follow-up paper |
 | `assets/` | figures of this README |
-| `CHANGES.md`, `evaluation/CHANGES.md` | every change made to the original research and evaluation code for this release (paths, command line, loading of the frozen encoders; no numerical code) |
+| `CHANGES.md`, `evaluation/CHANGES.md` | every change made to the original research and evaluation code for this release (paths, command line, loading of the frozen encoders; comments, docstrings and messages translated into English; no numerical code) |
 
 Trained checkpoints are not part of the repository (51 MB per single-decoder run, 356 MB per multi-task run, twelve runs per setting).
 

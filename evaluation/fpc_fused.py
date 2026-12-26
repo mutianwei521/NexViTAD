@@ -29,6 +29,7 @@ from PIL import Image
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import eval_standard as e
+import run_info
 import fpc_windows as fw
 
 OUTD = fw.OUTD
@@ -53,7 +54,7 @@ def load_one(d):
             except UnicodeDecodeError:
                 continue
             for line in lines:
-                if '测试类别' in line:
+                if run_info.is_test(line):
                     cat = line.split(':')[1].strip()
             if cat:
                 break

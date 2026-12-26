@@ -1,4 +1,5 @@
 import os
+import run_info
 import sys
 import torch
 import torch.nn.functional as F
@@ -43,10 +44,10 @@ transform1 = T.Compose([
 ])
 
 def load_model(model_path):
-    """加载模型及其参数"""
+    """Load the models and their weights"""
     checkpoint = torch.load(model_path)
     
-    # 初始化模型组件
+    # model components
     hiera_model = hiera.hiera_huge_224(pretrained=True, checkpoint="mae_in1k_ft_in1k").to(device).eval()
     dinov2_vits14 = dinov2Projection.load_dinov2_vits14().to(device).eval()
     
@@ -55,7 +56,7 @@ def load_model(model_path):
     adapters = [hieraAdapter.HieraAdapter(dim, bottleneck_dim).to(device) for dim in hiera_features_shapes]
     dino_projection = dinov2Projection.DinoFeatureProjection(input_dim=384).to(device)
     
-    # 加载模型参数
+    # load the model weights
     for i, adapter in enumerate(adapters):
         adapter.load_state_dict(checkpoint['adapters'][i])
     dino_projection.load_state_dict(checkpoint['dino_proj'])
@@ -63,24 +64,24 @@ def load_model(model_path):
     return hiera_model, dinov2_vits14, adapters, dino_projection
 
 def extract_features(model_path, category, memory_bank_size=100):
-    """提取特征并进行聚类
-    
+    """Extract the features and cluster them
+
     Args:
-        model_path: 模型路径
-        category: 类别名称
-        memory_bank_size: memory bank大小
+        model_path: folder of the model
+        category: category name
+        memory_bank_size: size of the memory bank
     """
-    # 加载模型
+    # load the models
     hiera_model, dinov2_vits14, adapters, dino_projection = load_model(model_path)
     
-    # 创建memory bank数据集
+    # memory bank dataset
     memory_dataset = MemoryBankDataset(
         image_dir=os.path.join("dataset/Test/mvtec_anomaly_detection", category, "images"),
         transform=transform,
         transform1=transform1
     )
     
-    # 随机选择memory bank图像
+    # random memory bank images
     indices = random.sample(range(len(memory_dataset)), memory_bank_size)
     memory_loader = DataLoader(
         torch.utils.data.Subset(memory_dataset, indices),
@@ -89,26 +90,26 @@ def extract_features(model_path, category, memory_bank_size=100):
         num_workers=0
     )
     
-    # 提取memory bank特征
+    # memory bank features
     print("Extracting memory bank features...")
-    memory_features = [[] for _ in range(4)]  # 4个层的特征
+    memory_features = [[] for _ in range(4)]  # features of the 4 levels
     with torch.no_grad():
         for x, x_s, _ in tqdm(memory_loader):
             x, x_s = x.to(device), x_s.to(device)
             
-            # 提取特征
+            # extract features
             _, hiera_features = hiera_model(x, return_intermediates=True)
             dinov2_output = dinov2_vits14.forward_features(x_s)
             dinov2_features = dinov2_output['x_norm_patchtokens'].reshape(1, patch_h, patch_w, -1)
             
-            # 处理特征
+            # process the features
             refined_features = [hieraAdapter.process_features(f, a) for f, a in zip(hiera_features, adapters)]
             dino_features_resized = [F.interpolate(dinov2_features.permute(0, 3, 1, 2), size=s, mode='bilinear', align_corners=False).permute(0, 2, 3, 1) 
                                    for s in [(56, 56), (28, 28), (14, 14), (7, 7)]]
             projected_dino = dino_projection(*dino_features_resized)
             combined_features = [torch.cat([r, p], dim=-1).permute(0, 3, 1, 2) for r, p in zip(refined_features, projected_dino)]
             
-            # 保存所有层的特征
+            # features of every level
             for i, features in enumerate(combined_features):
                 features = features[0].permute(1, 2, 0)
                 memory_features[i].append(features)
@@ -116,45 +117,45 @@ def extract_features(model_path, category, memory_bank_size=100):
     return memory_features
 
 def visualize_clusters(memory_features, num_prototypes=30, sample_ratio=0.1, output_dir="cluster_visualizations"):
-    """可视化聚类结果
-    
+    """Visualise the clusters
+
     Args:
-        memory_features: 特征列表，每个元素是一个层的特征
-        num_prototypes: 聚类中心数量
-        sample_ratio: 采样比例
-        output_dir: 输出目录
+        memory_features: list with the features of every level
+        num_prototypes: number of cluster centres
+        sample_ratio: sampling ratio
+        output_dir: output folder
     """
     os.makedirs(output_dir, exist_ok=True)
     
-    # 对每一层特征进行聚类和可视化
+    # cluster and visualise every level
     for layer_idx, layer_features in enumerate(memory_features):
         print(f"\nProcessing layer {layer_idx + 1}")
         
-        # 展平特征
+        # flatten the features
         flattened_features = torch.cat([f.reshape(-1, f.shape[-1]) for f in layer_features], dim=0)
         
-        # 随机采样
+        # random sample
         num_samples = int(len(flattened_features) * sample_ratio)
         sampled_indices = random.sample(range(len(flattened_features)), num_samples)
         sampled_features = flattened_features[sampled_indices]
         
-        # 标准化特征
+        # standardise the features
         scaler = StandardScaler()
         scaled_features = scaler.fit_transform(sampled_features.cpu().numpy())
         
-        # 使用Sinkhorn K-means进行聚类
+        # Sinkhorn K-means
         print("Performing Sinkhorn K-means clustering...")
         prototypes = sinkhorn_kmeans(flattened_features, num_prototypes)
         prototypes_np = prototypes.cpu().numpy()
         prototypes_scaled = scaler.transform(prototypes_np)
         
-        # 使用UMAP进行降维
+        # U-Map embedding
         print("Performing UMAP dimensionality reduction...")
         reducer = umap.UMAP(n_components=2, random_state=42)
         embedding = reducer.fit_transform(scaled_features)
         prototypes_embedding = reducer.transform(prototypes_scaled)
         
-        # 计算每个点到最近聚类中心的距离
+        # distance of every point to the nearest cluster centre
         distances = np.zeros(len(sampled_features))
         cluster_labels = np.zeros(len(sampled_features))
         for i, feature in enumerate(scaled_features):
@@ -162,10 +163,10 @@ def visualize_clusters(memory_features, num_prototypes=30, sample_ratio=0.1, out
             distances[i] = np.min(dists)
             cluster_labels[i] = np.argmin(dists)
         
-        # 创建可视化图
+        # figure
         plt.figure(figsize=(12, 10))
         
-        # 绘制采样点
+        # sampled points
         scatter = plt.scatter(
             embedding[:, 0],
             embedding[:, 1],
@@ -176,7 +177,7 @@ def visualize_clusters(memory_features, num_prototypes=30, sample_ratio=0.1, out
             label='Data points'
         )
         
-        # 绘制聚类中心
+        # cluster centres
         plt.scatter(
             prototypes_embedding[:, 0],
             prototypes_embedding[:, 1],
@@ -186,21 +187,21 @@ def visualize_clusters(memory_features, num_prototypes=30, sample_ratio=0.1, out
             label='Cluster centers'
         )
         
-        # 添加图例和标题
+        # legend and title
         plt.title(f'Layer {layer_idx + 1} Clustering Visualization (UMAP)')
         plt.xlabel('UMAP 1')
         plt.ylabel('UMAP 2')
         plt.legend()
         
-        # 添加颜色条
+        # colour bar
         cbar = plt.colorbar(scatter)
         cbar.set_label('Cluster ID')
         
-        # 保存图像
+        # save the image
         plt.savefig(os.path.join(output_dir, f'layer_{layer_idx + 1}_clustering.png'), dpi=300, bbox_inches='tight')
         plt.close()
         
-        # 创建热力图显示聚类中心之间的距离
+        # heat map of the distances between the cluster centres
         plt.figure(figsize=(10, 8))
         distance_matrix = np.zeros((num_prototypes, num_prototypes))
         for i in range(num_prototypes):
@@ -216,69 +217,69 @@ def visualize_clusters(memory_features, num_prototypes=30, sample_ratio=0.1, out
 
 def main():
     try:
-        # 设置基础路径
+        # base folder
         base_dir = sys.argv[1] if len(sys.argv) > 1 else "outputs_traverse2/mvtec_combinations"   # folder with the trained combinations
         if not os.path.exists(base_dir):
             print(f"Error: Base directory not found at {base_dir}")
             return
         
-        # 创建输出目录
+        # create the output folder
         output_dir = sys.argv[2] if len(sys.argv) > 2 else "outputs/cluster_visualizations"
         os.makedirs(output_dir, exist_ok=True)
         
-        # 获取所有组合文件夹
+        # every combination folder
         combination_folders = [f for f in os.listdir(base_dir) if f.startswith('combination_')]
         
         for folder in combination_folders:
             try:
-                # 解析组合信息
+                # parse the combination
                 parts = folder.split('_')
                 combination_id = parts[1]
                 size = parts[3]
                 
-                # 构建模型路径
+                # model path
                 model_path = os.path.join(base_dir, folder, "final_model.pth")
                 if not os.path.exists(model_path):
                     print(f"Warning: Model not found at {model_path}")
                     continue
                 
-                # 读取训练类别信息
+                # read the training categories
                 info_file = os.path.join(base_dir, folder, "combination_summary.txt")
                 if not os.path.exists(info_file):
                     print(f"Warning: Summary file not found at {info_file}")
                     continue
                 
-                # 读取训练和测试类别
+                # read the training and the test categories
                 training_categories = []
                 test_categories = []
                 with open(info_file, 'r', encoding='utf-8') as f:
                     for line in f:
-                        if line.startswith("训练类别:"):
+                        if run_info.is_train(line):
                             training_categories = [cat.strip() for cat in line.split(":")[1].split(",")]
-                        elif line.startswith("测试类别:"):
+                        elif run_info.is_test(line):
                             test_categories = [cat.strip() for cat in line.split(":")[1].split(",")]
                 
                 print(f"\nProcessing model: {folder}")
                 print(f"Training categories: {training_categories}")
                 print(f"Test categories: {test_categories}")
                 
-                # 为每个测试类别创建可视化
+                # one visualisation per test category
                 for category in test_categories:
                     try:
                         print(f"\nVisualizing category: {category}")
                         
-                        # 创建类别特定的输出目录
+                        # output folder of the category
                         category_output_dir = os.path.join(output_dir, folder, category)
                         
-                        # 设置参数
+                        # settings
                         num_prototypes = 10
                         memory_bank_size = 30
                         sample_ratio = 0.1
                         
-                        # 提取特征
+                        # extract features
                         memory_features = extract_features(model_path, category, memory_bank_size)
                         
-                        # 可视化聚类结果
+                        # visualise the clusters
                         visualize_clusters(
                             memory_features,
                             num_prototypes,

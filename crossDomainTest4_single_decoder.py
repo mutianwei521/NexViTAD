@@ -57,12 +57,12 @@ class MVTecDataset(Dataset):
         img_name = self.images[idx]
         img_path = os.path.join(self.image_dir, img_name)
         
-        # 解析图像名称以获取缺陷类型和ID
+        # parse the image name into defect type and id
         parts = img_name.replace('.png', '').split('-')
         defect_type = parts[2]  # e.g., 'broken_large'
         defect_id = parts[3]    # e.g., '002'
         
-        # 构建掩码路径
+        # build the mask path
         mask_subdir = os.path.join(self.mask_dir, defect_type)
         mask_name = f"{defect_id}_mask.png"
         mask_path = os.path.join(mask_subdir, mask_name)
@@ -79,14 +79,14 @@ class MVTecDataset(Dataset):
 
 def calculate_metrics(pred, target, threshold=0.5):
     """
-    计算评估指标
-    
+    Compute the evaluation metrics
+
     Args:
-        pred: 预测图 [H, W]
-        target: 真实标签 [H, W]
-        threshold: 二值化阈值
+        pred: prediction [H, W]
+        target: ground truth [H, W]
+        threshold: binarisation threshold
     """
-    # 确保预测图和真实标签具有相同的尺寸
+    # prediction and ground truth must have the same size
     if pred.shape != target.shape:
         pred = F.interpolate(
             torch.from_numpy(pred).unsqueeze(0).unsqueeze(0),
@@ -95,25 +95,25 @@ def calculate_metrics(pred, target, threshold=0.5):
             align_corners=False
         ).squeeze().numpy()
     
-    # 将预测和标签转换为二值图像
+    # turn prediction and target into binary images
     pred = (pred > threshold).astype(np.uint8)
     target = target.astype(np.uint8)
     
-    # 计算混淆矩阵
+    # confusion matrix
     tn, fp, fn, tp = confusion_matrix(target.flatten(), pred.flatten()).ravel()
     
-    # 计算各种指标
+    # the metrics
     accuracy = (tp + tn) / (tp + tn + fp + fn)
     precision = tp / (tp + fp) if (tp + fp) > 0 else 0
     recall = tp / (tp + fn) if (tp + fn) > 0 else 0
     f1_score = 2 * (precision * recall) / (precision + recall) if (precision + recall) > 0 else 0
     
-    # 计算IoU
+    # IoU
     intersection = np.logical_and(target, pred).sum()
     union = np.logical_or(target, pred).sum()
     iou = intersection / union if union > 0 else 0
     
-    # 计算Dice系数
+    # Dice coefficient
     dice = (2 * intersection) / (target.sum() + pred.sum()) if (target.sum() + pred.sum()) > 0 else 0
     
     return {
@@ -137,21 +137,21 @@ def plot_confusion_matrix(y_true, y_pred, save_path):
 
 def train_and_evaluate(target_dirs, num_epochs=50, batch_size=1, export_interval=10, show_visualization=True):
     """
-    训练和评估模型
-    
+    Train and evaluate the model
+
     Args:
-        target_dirs: 目标域目录列表，每个元素为 (image_dir, mask_dir) 元组
-        num_epochs: 训练轮数
-        batch_size: 批次大小
-        export_interval: 模型保存间隔
-        show_visualization: 是否显示训练过程中的可视化图像
+        target_dirs: list of domain folders, each entry an (image_dir, mask_dir) tuple
+        num_epochs: number of training epochs
+        batch_size: batch size
+        export_interval: epochs between two model exports
+        show_visualization: whether to show the training images
     """
-    # 创建输出目录
+    # create the output folder
     timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
     output_dir = f"outputs_traverse2_single_decoder/training_{timestamp}"
     os.makedirs(output_dir, exist_ok=True)
     
-    # 创建数据集和数据加载器
+    # dataset and data loader
     datasets = []
     dataloaders = []
     for img_dir, mask_dir in target_dirs:
@@ -165,20 +165,20 @@ def train_and_evaluate(target_dirs, num_epochs=50, batch_size=1, export_interval
         datasets.append(dataset)
         dataloaders.append(DataLoader(dataset, batch_size=batch_size, shuffle=True, num_workers=0))
     
-    # 加载共享编码器模型
+    # load the shared encoder models
     hiera_model = hiera.hiera_huge_224(pretrained=True, checkpoint="mae_in1k_ft_in1k").to(device).eval()
     dinov2_vits14 = dinov2Projection.load_dinov2_vits14().to(device).eval()
     
-    # 初始化共享适配器和投影
+    # shared adapters and projection
     bottleneck_dim = 64
     hiera_features_shapes = [256, 512, 1024, 2048]
     adapters = [hieraAdapter.HieraAdapter(dim, bottleneck_dim).to(device) for dim in hiera_features_shapes]
     dino_projection = dinov2Projection.DinoFeatureProjection(input_dim=384).to(device)
     
-    # 初始化单个共享解码器
+    # the single shared decoder
     decoder = hieraDecoder.HierarchicalDecoder(num_classes=2).to(device)
     
-    # 训练设置
+    # training settings
     optimizer = torch.optim.Adam([
         {'params': adapter.parameters()} for adapter in adapters
     ] + [
@@ -189,18 +189,18 @@ def train_and_evaluate(target_dirs, num_epochs=50, batch_size=1, export_interval
     
     criterion = torch.nn.CrossEntropyLoss()
     
-    # 创建可视化窗口（如果需要）
+    # figure with the training images (if requested)
     if show_visualization:
         plt.ion()
-        num_rows = (len(target_dirs) + 1) // 2  # 向上取整
-        fig, axes = plt.subplots(num_rows, 6, figsize=(6, 1*num_rows))  # 减小图像大小
-        fig.suptitle('Training Progress', fontsize=8)  # 减小标题字体
+        num_rows = (len(target_dirs) + 1) // 2  # round up
+        fig, axes = plt.subplots(num_rows, 6, figsize=(6, 1*num_rows))  # smaller images
+        fig.suptitle('Training Progress', fontsize=8)  # smaller title font
         
-        # 设置子图标题
+        # subplot titles
         image_titles = ['Original', 'GT', 'Pred']
         for i in range(num_rows):
             for j in range(6):
-                if i*2 + j//3 < len(target_dirs):  # 确保不超出domain数量
+                if i*2 + j//3 < len(target_dirs):  # never more subplots than domains
                     axes[i, j].axis('off')
                     if j % 3 == 0:
                         axes[i, j].set_title(f'Domain {i*2 + j//3 + 1}\n{image_titles[j%3]}', fontsize=6)
@@ -211,9 +211,9 @@ def train_and_evaluate(target_dirs, num_epochs=50, batch_size=1, export_interval
         plt.draw()
         plt.pause(0.1)
     
-    # 训练循环
+    # training loop
     for epoch in range(num_epochs):
-        # 设置模型为训练模式
+        # training mode
         for adapter in adapters:
             adapter.train()
         dino_projection.train()
@@ -221,7 +221,7 @@ def train_and_evaluate(target_dirs, num_epochs=50, batch_size=1, export_interval
         
         running_loss = 0.0
         for batch_data in zip(*dataloaders):
-            # 处理每个域的数据
+            # every domain
             total_loss = 0
             for domain_idx, batch in enumerate(batch_data):
                 x, x_s, y, _ = batch
@@ -229,28 +229,28 @@ def train_and_evaluate(target_dirs, num_epochs=50, batch_size=1, export_interval
                 x_s = x_s.to(device)
                 y = y.to(device)
                 
-                # 提取特征
+                # extract features
                 with torch.no_grad():
                     _, hiera_features = hiera_model(x, return_intermediates=True)
                     dinov2_output = dinov2_vits14.forward_features(x_s)
                     dinov2_features = dinov2_output['x_norm_patchtokens'].reshape(batch_size, patch_h, patch_w, -1)
                 
-                # 处理特征
+                # process the features
                 refined_features = [hieraAdapter.process_features(f, a) for f, a in zip(hiera_features, adapters)]
                 dino_features_resized = [F.interpolate(dinov2_features.permute(0, 3, 1, 2), size=s, mode='bilinear', align_corners=False).permute(0, 2, 3, 1) 
                                        for s in [(56, 56), (28, 28), (14, 14), (7, 7)]]
                 projected_dino = dino_projection(*dino_features_resized)
                 combined_features = [torch.cat([r, p], dim=-1).permute(0, 3, 1, 2) for r, p in zip(refined_features, projected_dino)]
                 
-                # 使用共享解码器进行预测
+                # predict with the shared decoder
                 output = decoder(*combined_features)
                 loss = criterion(output, y)
                 total_loss += loss
             
-            # 计算平均损失
+            # mean loss
             total_loss = total_loss / len(target_dirs)
             
-            # 反向传播
+            # backpropagation
             optimizer.zero_grad()
             total_loss.backward()
             optimizer.step()
@@ -260,7 +260,7 @@ def train_and_evaluate(target_dirs, num_epochs=50, batch_size=1, export_interval
         epoch_loss = running_loss / sum(len(dataset) for dataset in datasets)
         print(f"Epoch {epoch+1}/{num_epochs}, Loss: {epoch_loss:.4f}")
         
-        # 在每个epoch结束时显示示例图片（如果需要）
+        # example images at the end of every epoch (if requested)
         if show_visualization:
             with torch.no_grad():
                 for domain_idx, dataset in enumerate(datasets):
@@ -270,27 +270,27 @@ def train_and_evaluate(target_dirs, num_epochs=50, batch_size=1, export_interval
                     x_s = x_s.to(device)
                     y = y.to(device)
                     
-                    # 提取特征
+                    # extract features
                     _, hiera_features = hiera_model(x, return_intermediates=True)
                     dinov2_output = dinov2_vits14.forward_features(x_s)
                     dinov2_features = dinov2_output['x_norm_patchtokens'].reshape(1, patch_h, patch_w, -1)
                     
-                    # 处理特征
+                    # process the features
                     refined_features = [hieraAdapter.process_features(f, a) for f, a in zip(hiera_features, adapters)]
                     dino_features_resized = [F.interpolate(dinov2_features.permute(0, 3, 1, 2), size=s, mode='bilinear', align_corners=False).permute(0, 2, 3, 1) 
                                            for s in [(56, 56), (28, 28), (14, 14), (7, 7)]]
                     projected_dino = dino_projection(*dino_features_resized)
                     combined_features = [torch.cat([r, p], dim=-1).permute(0, 3, 1, 2) for r, p in zip(refined_features, projected_dino)]
                     
-                    # 使用共享解码器进行预测
+                    # predict with the shared decoder
                     output = decoder(*combined_features)
                     pred = torch.softmax(output, dim=1)[0, 1].cpu().numpy()
                     
-                    # 计算行和列索引
+                    # row and column of the subplot
                     row = domain_idx // 2
                     col_start = (domain_idx % 2) * 3
                     
-                    # 显示图像
+                    # show the image
                     img = x[0].cpu().permute(1, 2, 0).numpy()
                     img = (img * np.array([0.229, 0.224, 0.225]) + np.array([0.485, 0.456, 0.406]))
                     img = np.clip(img, 0, 1)
@@ -305,9 +305,9 @@ def train_and_evaluate(target_dirs, num_epochs=50, batch_size=1, export_interval
                 plt.draw()
                 plt.pause(0.1)
         
-        # 定期保存模型和评估结果
+        # save the model and the evaluation from time to time
         if (epoch + 1) % export_interval == 0:
-            # 保存模型
+            # save the model
             model_path = os.path.join(output_dir, f'model_epoch_{epoch+1}.pth')
             torch.save({
                 'adapters': [a.state_dict() for a in adapters],
@@ -321,7 +321,7 @@ def train_and_evaluate(target_dirs, num_epochs=50, batch_size=1, export_interval
         plt.close('all')
         plt.show()
     
-    # 保存最终模型和评估结果
+    # save the final model and its evaluation
     final_model_path = os.path.join(output_dir, 'final_model.pth')
     torch.save({
         'adapters': [a.state_dict() for a in adapters],
@@ -330,7 +330,7 @@ def train_and_evaluate(target_dirs, num_epochs=50, batch_size=1, export_interval
         'target_dirs': target_dirs
     }, final_model_path)
     
-    # 评估最终模型
+    # evaluate the final model
     evaluate_model(
         final_model_path,
         target_dirs,
@@ -340,19 +340,19 @@ def train_and_evaluate(target_dirs, num_epochs=50, batch_size=1, export_interval
 
 def evaluate_model(model_path, target_dirs, output_dir, epoch):
     """
-    评估模型性能
-    
+    Evaluate the model
+
     Args:
-        model_path: 模型文件路径
-        target_dirs: 目标域目录列表
-        output_dir: 输出目录
-        epoch: 当前轮次
+        model_path: file with the model weights
+        target_dirs: list of domain folders
+        output_dir: output folder
+        epoch: current epoch
     """
-    # 创建评估结果目录
+    # folder of the evaluation results
     eval_dir = os.path.join(output_dir, f'evaluation_epoch_{epoch}')
     os.makedirs(eval_dir, exist_ok=True)
     
-    # 加载模型
+    # load the models
     checkpoint = torch.load(model_path)
     hiera_model = hiera.hiera_huge_224(pretrained=True, checkpoint="mae_in1k_ft_in1k").to(device).eval()
     dinov2_vits14 = dinov2Projection.load_dinov2_vits14().to(device).eval()
@@ -362,19 +362,19 @@ def evaluate_model(model_path, target_dirs, output_dir, epoch):
     adapters = [hieraAdapter.HieraAdapter(dim, bottleneck_dim).to(device) for dim in hiera_features_shapes]
     dino_projection = dinov2Projection.DinoFeatureProjection(input_dim=384).to(device)
     
-    # 加载模型参数
+    # load the model weights
     for i, adapter in enumerate(adapters):
         adapter.load_state_dict(checkpoint['adapters'][i])
     dino_projection.load_state_dict(checkpoint['dino_proj'])
     
-    # 创建并加载共享解码器
+    # create and load the shared decoder
     decoder = hieraDecoder.HierarchicalDecoder(num_classes=2).to(device)
     decoder.load_state_dict(checkpoint['decoder'])
     
-    # 评估每个域
+    # evaluate every domain
     all_metrics = []
     for domain_idx, (img_dir, mask_dir) in enumerate(target_dirs):
-        # 创建数据集
+        # dataset
         dataset = MVTecDataset(
             image_dir=img_dir,
             mask_dir=mask_dir,
@@ -383,71 +383,71 @@ def evaluate_model(model_path, target_dirs, output_dir, epoch):
             mask_transform=mask_transform
         )
         
-        # 创建输出目录
+        # create the output folder
         domain_dir = os.path.join(eval_dir, f'domain_{domain_idx+1}')
         os.makedirs(domain_dir, exist_ok=True)
         
-        # 设置模型为评估模式
+        # evaluation mode
         decoder.eval()
         for adapter in adapters:
             adapter.eval()
         dino_projection.eval()
         
-        # 收集预测和标签
+        # collect predictions and labels
         all_preds = []
         all_targets = []
         
-        # 处理数据集中的每张图片
+        # every image of the dataset
         with torch.no_grad():
             for i in range(len(dataset)):
                 x, x_s, y, img_name = dataset[i]
                 x, x_s = x.unsqueeze(0).to(device), x_s.unsqueeze(0).to(device)
                 
-                # 提取特征
+                # extract features
                 _, hiera_features = hiera_model(x, return_intermediates=True)
                 dinov2_output = dinov2_vits14.forward_features(x_s)
                 dinov2_features = dinov2_output['x_norm_patchtokens'].reshape(1, patch_h, patch_w, -1)
                 
-                # 处理特征
+                # process the features
                 refined_features = [hieraAdapter.process_features(f, a) for f, a in zip(hiera_features, adapters)]
                 dino_features_resized = [F.interpolate(dinov2_features.permute(0, 3, 1, 2), size=s, mode='bilinear', align_corners=False).permute(0, 2, 3, 1) 
                                        for s in [(56, 56), (28, 28), (14, 14), (7, 7)]]
                 projected_dino = dino_projection(*dino_features_resized)
                 combined_features = [torch.cat([r, p], dim=-1).permute(0, 3, 1, 2) for r, p in zip(refined_features, projected_dino)]
                 
-                # 使用共享解码器进行预测
+                # predict with the shared decoder
                 output = decoder(*combined_features)
                 pred = torch.softmax(output, dim=1)[0, 1].cpu().numpy()
                 
-                # 应用高斯滤波
+                # Gaussian filter
                 pred = gaussian_filter(pred, sigma=2)
                 
-                # 归一化
+                # normalise
                 pred = (pred - pred.min()) / (pred.max() - pred.min())
                 
-                # # 保存预测图
+                # # save the prediction
                 # plt.imsave(
                 #     os.path.join(domain_dir, img_name),
                 #     pred,
                 #     cmap='jet'
                 # )
                 
-                # 收集预测和标签
+                # collect predictions and labels
                 all_preds.extend((pred > 0.5).astype(np.uint8).flatten())
                 all_targets.extend(y.numpy().flatten())
         
-        # 计算评估指标
+        # metrics
         metrics = calculate_metrics(np.array(all_preds), np.array(all_targets))
         all_metrics.append(metrics)
         
-        # 绘制混淆矩阵
+        # confusion matrix
         plot_confusion_matrix(
             np.array(all_targets),
             np.array(all_preds),
             os.path.join(domain_dir, 'confusion_matrix.png')
         )
     
-    # 保存评估结果
+    # save the evaluation results
     with open(os.path.join(eval_dir, 'evaluation_results.txt'), 'w') as f:
         f.write(f"Evaluation Results for Epoch {epoch}\n")
         f.write("=" * 50 + "\n\n")
@@ -466,7 +466,7 @@ def evaluate_model(model_path, target_dirs, output_dir, epoch):
                 f.write(f"{metric}: {value:.4f}\n")
 
 # if __name__ == '__main__':
-#     # 示例用法
+#     # example
 #     target_dirs = [
 #         ("dataset/Train/Sx", "dataset/Train/Sgt"),
 #         ("dataset/Train/Ts1", "dataset/Train/Tgt1"),

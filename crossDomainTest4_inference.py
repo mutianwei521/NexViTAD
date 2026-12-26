@@ -80,7 +80,7 @@ class TestDataset(Dataset):
         img_name = self.images[idx]
         img_path = os.path.join(self.image_dir, img_name)
 
-        # 解析标签路径
+        # parse the label path
         parts = img_name.replace('.png', '').split('-')
         defect_type = parts[2]  # e.g., 'crack'
         defect_id = parts[3]    # e.g., '000'
@@ -90,7 +90,7 @@ class TestDataset(Dataset):
         mask_path = os.path.join(mask_subdir, mask_name)
 
         img = Image.open(img_path).convert('RGB')
-        mask = Image.open(mask_path).convert('L')  # 单通道
+        mask = Image.open(mask_path).convert('L')  # single channel
         
         return (
             self.transform(img),
@@ -101,78 +101,78 @@ class TestDataset(Dataset):
 
 def sinkhorn_kmeans(features, n_clusters, epsilon=0.05, max_iter=100):
     """
-    使用Sinkhorn K-means进行聚类
-    
+    Sinkhorn K-means clustering
+
     Args:
-        features: 特征向量 [N, D]
-        n_clusters: 聚类数量
-        epsilon: Sinkhorn正则化参数
-        max_iter: 最大迭代次数
-    
+        features: feature vectors [N, D]
+        n_clusters: number of clusters
+        epsilon: Sinkhorn regularisation
+        max_iter: maximum number of iterations
+
     Returns:
-        prototypes: 聚类中心 [K, D]
+        prototypes: cluster centres [K, D]
     """
-    # 初始化聚类中心
+    # initial cluster centres
     kmeans = KMeans(n_clusters=n_clusters, random_state=42)
     prototypes = torch.from_numpy(kmeans.fit(features.cpu().numpy()).cluster_centers_).to(features.device)
     
     for _ in range(max_iter):
-        # 计算距离矩阵
+        # distance matrix
         dist = torch.cdist(features, prototypes)
         
-        # Sinkhorn迭代
+        # Sinkhorn iterations
         P = torch.softmax(-dist / epsilon, dim=1)
         P = P / P.sum(dim=0, keepdim=True)
         P = P / P.sum(dim=1, keepdim=True)
         
-        # 更新聚类中心
+        # update the cluster centres
         prototypes = torch.matmul(P.T, features) / P.sum(dim=0, keepdim=True).T
     
     return prototypes
 
 def calculate_anomaly_score(features_list, prototypes_list, patch_size=4, fusion_method='average', threshold=0.5):
     """
-    计算异常分数，使用多层特征，每层独立处理
-    
+    Anomaly score from several feature levels, each level on its own
+
     Args:
-        features_list: 多层特征图列表，每个元素为 [H, W, D]
-        prototypes_list: 多层原型向量列表，每个元素为 [K, D]
-        patch_size: 块大小
-        fusion_method: 融合方法 ('average', 'weighted', 'max', 'voting')
-        threshold: 二值化阈值
-    
+        features_list: list of feature maps, each [H, W, D]
+        prototypes_list: list of prototype vectors per level, each [K, D]
+        patch_size: patch size
+        fusion_method: fusion method ('average', 'weighted', 'max', 'voting')
+        threshold: binarisation threshold
+
     Returns:
-        anomaly_map: 异常分数图 [H, W]
+        anomaly_map: anomaly score map [H, W]
     """
-    # 获取第一层的尺寸作为最终输出尺寸
+    # the first level fixes the output size
     final_H, final_W = features_list[0].shape[:2]
     layer_anomaly_maps = []
     
-    # 对每一层特征独立计算异常分数
+    # anomaly score of every level on its own
     for features, prototypes in zip(features_list, prototypes_list):
         H, W = features.shape[:2]
         layer_anomaly_map = np.zeros((H, W))
         
-        # 分块计算
+        # block-wise
         for i in range(0, H, patch_size):
             for j in range(0, W, patch_size):
-                # 获取当前块
+                # the current block
                 h_end = min(i + patch_size, H)
                 w_end = min(j + patch_size, W)
                 patch = features[i:h_end, j:w_end]
                 
-                # 计算到所有原型的距离
+                # distance to every prototype
                 patch_flat = patch.reshape(-1, patch.shape[-1])
                 dist = torch.cdist(patch_flat, prototypes)
                 min_dist = torch.min(dist, dim=1)[0]
                 
-                # 填充异常图
+                # fill the anomaly map
                 layer_anomaly_map[i:h_end, j:w_end] = min_dist.reshape(h_end-i, w_end-j).cpu().numpy()
         
-        # 归一化当前层的异常图
+        # normalise the anomaly map of the level
         layer_anomaly_map = (layer_anomaly_map - layer_anomaly_map.min()) / (layer_anomaly_map.max() - layer_anomaly_map.min())
         
-        # 将当前层的异常图上采样到最终尺寸
+        # upsample the map of the level to the output size
         layer_anomaly_map = F.interpolate(
             torch.from_numpy(layer_anomaly_map).unsqueeze(0).unsqueeze(0),
             size=(final_H, final_W),
@@ -182,22 +182,22 @@ def calculate_anomaly_score(features_list, prototypes_list, patch_size=4, fusion
         
         layer_anomaly_maps.append(layer_anomaly_map)
     
-    # 融合多层异常图
+    # fuse the maps of the levels
     if fusion_method == 'average':
-        # 简单平均
+        # plain average
         final_anomaly_map = np.mean(layer_anomaly_maps, axis=0)
     
     elif fusion_method == 'weighted':
-        # 加权平均
-        weights = [0.1, 0.2, 0.3, 0.4]  # 权重可以根据需要调整
+        # weighted average
+        weights = [0.1, 0.2, 0.3, 0.4]  # the weights can be adjusted as needed
         final_anomaly_map = np.average(layer_anomaly_maps, axis=0, weights=weights)
     
     elif fusion_method == 'max':
-        # 取最大值
+        # maximum
         final_anomaly_map = np.max(layer_anomaly_maps, axis=0)
     
     elif fusion_method == 'voting':
-        # 投票（对二值化后的结果进行投票）
+        # voting (over the binarised maps)
         binary_maps = [(map > threshold).astype(np.float32) for map in layer_anomaly_maps]
         final_anomaly_map = np.mean(binary_maps, axis=0)
     
@@ -208,14 +208,14 @@ def calculate_anomaly_score(features_list, prototypes_list, patch_size=4, fusion
 
 def calculate_metrics(pred, target, threshold=0.5):
     """
-    计算评估指标
-    
+    Compute the evaluation metrics
+
     Args:
-        pred: 预测图 [H, W]
-        target: 真实标签 [H, W]
-        threshold: 二值化阈值
+        pred: prediction [H, W]
+        target: ground truth [H, W]
+        threshold: binarisation threshold
     """
-    # 确保预测图和真实标签具有相同的尺寸
+    # prediction and ground truth must have the same size
     if pred.shape != target.shape:
         pred = F.interpolate(
             torch.from_numpy(pred).unsqueeze(0).unsqueeze(0),
@@ -224,25 +224,25 @@ def calculate_metrics(pred, target, threshold=0.5):
             align_corners=False
         ).squeeze().numpy()
     
-    # 将预测和标签转换为二值图像
+    # turn prediction and target into binary images
     pred = (pred > threshold).astype(np.uint8)
     target = target.astype(np.uint8)
     
-    # 计算混淆矩阵
+    # confusion matrix
     tn, fp, fn, tp = confusion_matrix(target.flatten(), pred.flatten()).ravel()
     
-    # 计算各种指标
+    # the metrics
     accuracy = (tp + tn) / (tp + tn + fp + fn)
     precision = tp / (tp + fp) if (tp + fp) > 0 else 0
     recall = tp / (tp + fn) if (tp + fn) > 0 else 0
     f1_score = 2 * (precision * recall) / (precision + recall) if (precision + recall) > 0 else 0
     
-    # 计算IoU
+    # IoU
     intersection = np.logical_and(target, pred).sum()
     union = np.logical_or(target, pred).sum()
     iou = intersection / union if union > 0 else 0
     
-    # 计算Dice系数
+    # Dice coefficient
     dice = (2 * intersection) / (target.sum() + pred.sum()) if (target.sum() + pred.sum()) > 0 else 0
     
     return {
@@ -277,13 +277,13 @@ def main():
     ap.add_argument('--seed', type=int, default=0)
     a = ap.parse_args()
     random.seed(a.seed)
-    # 配置参数
+    # settings
     num_prototypes, memory_bank_size = a.num_prototypes, a.memory_bank_size
-    patch_size = 4  # 块大小
-    threshold = 0.7  # 二值化阈值
+    patch_size = 4  # patch size
+    threshold = 0.7  # binarisation threshold
     fusion_methods = ['average', 'weighted', 'max', 'voting']
     
-    # 创建测试数据集
+    # test dataset
     test_dataset = TestDataset(
         image_dir=a.test_images,
         mask_dir=a.test_masks,
@@ -293,14 +293,14 @@ def main():
     )
     test_loader = DataLoader(test_dataset, batch_size=1, shuffle=False, num_workers=0)
     
-    # 创建memory bank数据集
+    # memory bank dataset
     memory_dataset = MemoryBankDataset(
         image_dir=a.memory_images,
         transform=transform,
         transform1=transform1
     )
     
-    # 随机选择memory bank图像
+    # random memory bank images
     indices = random.sample(range(len(memory_dataset)), memory_bank_size)
     memory_loader = DataLoader(
         torch.utils.data.Subset(memory_dataset, indices),
@@ -309,10 +309,10 @@ def main():
         num_workers=0
     )
     
-    # 加载模型
+    # load the models
     checkpoint = torch.load(a.checkpoint, map_location=device)
     
-    # 初始化模型组件
+    # model components
     hiera_model = hiera.hiera_huge_224(pretrained=True, checkpoint="mae_in1k_ft_in1k").to(device).eval()
     dinov2_vits14 = dinov2Projection.load_dinov2_vits14().to(device).eval()
     
@@ -321,72 +321,72 @@ def main():
     adapters = [hieraAdapter.HieraAdapter(dim, bottleneck_dim).to(device) for dim in hiera_features_shapes]
     dino_projection = dinov2Projection.DinoFeatureProjection(input_dim=384).to(device)
     
-    # 加载模型参数
+    # load the model weights
     for i, adapter in enumerate(adapters):
         adapter.load_state_dict(checkpoint['adapters'][i])
     dino_projection.load_state_dict(checkpoint['dino_proj'])
     
-    # 提取memory bank特征
+    # memory bank features
     print("Extracting memory bank features...")
-    memory_features = [[] for _ in range(4)]  # 存储四层特征
+    memory_features = [[] for _ in range(4)]  # features of the four levels
     with torch.no_grad():
         for x, x_s, _ in tqdm(memory_loader):
             x, x_s = x.to(device), x_s.to(device)
             
-            # 提取特征
+            # extract features
             _, hiera_features = hiera_model(x, return_intermediates=True)
             dinov2_output = dinov2_vits14.forward_features(x_s)
             dinov2_features = dinov2_output['x_norm_patchtokens'].reshape(1, patch_h, patch_w, -1)
             
-            # 处理特征
+            # process the features
             refined_features = [hieraAdapter.process_features(f, a) for f, a in zip(hiera_features, adapters)]
             dino_features_resized = [F.interpolate(dinov2_features.permute(0, 3, 1, 2), size=s, mode='bilinear', align_corners=False).permute(0, 2, 3, 1) 
                                    for s in [(56, 56), (28, 28), (14, 14), (7, 7)]]
             projected_dino = dino_projection(*dino_features_resized)
             combined_features = [torch.cat([r, p], dim=-1).permute(0, 3, 1, 2) for r, p in zip(refined_features, projected_dino)]
             
-            # 保存所有层的特征
+            # features of every level
             for i, features in enumerate(combined_features):
                 features = features[0].permute(1, 2, 0)  # [H, W, D]
                 memory_features[i].append(features)
     
-    # 对每一层特征进行聚类
+    # cluster every level
     print("Performing Sinkhorn K-means clustering for each layer...")
     prototypes = []
     for layer_features in memory_features:
-        # 将当前层的所有特征图展平
+        # flatten the feature maps of the level
         flattened_features = torch.cat([f.reshape(-1, f.shape[-1]) for f in layer_features], dim=0)
-        # 对当前层进行聚类
+        # cluster the level
         layer_prototypes = sinkhorn_kmeans(flattened_features, num_prototypes)
         prototypes.append(layer_prototypes)
     
-    # 创建输出目录
+    # create the output folder
     output_dir = a.output_dir
     os.makedirs(output_dir, exist_ok=True)
     os.makedirs(os.path.join(output_dir, 'original'), exist_ok=True)
     os.makedirs(os.path.join(output_dir, 'ground_truth'), exist_ok=True)
     
-    # 为每种融合方法创建子目录
+    # a sub-folder per fusion method
     for method in fusion_methods:
         os.makedirs(os.path.join(output_dir, f'anomaly_maps_{method}'), exist_ok=True)
     
-    # 初始化评估指标
+    # evaluation metrics
     all_metrics = {method: [] for method in fusion_methods}
     all_preds = {method: [] for method in fusion_methods}
     all_targets = []
     
-    # 推理和评估
+    # inference and evaluation
     print("Performing inference...")
     with torch.no_grad():
         for x, x_s, y, img_name in tqdm(test_loader, desc="Processing images"):
             x, x_s = x.to(device), x_s.to(device)
             
-            # 提取特征
+            # extract features
             start_time = time.time()
             _, hiera_features = hiera_model(x, return_intermediates=True)
             dinov2_output = dinov2_vits14.forward_features(x_s)
             dinov2_features = dinov2_output['x_norm_patchtokens'].reshape(1, patch_h, patch_w, -1)
-            # 处理特征
+            # process the features
             refined_features = [hieraAdapter.process_features(f, a) for f, a in zip(hiera_features, adapters)]
             dino_features_resized = [F.interpolate(dinov2_features.permute(0, 3, 1, 2), size=s, mode='bilinear', align_corners=False).permute(0, 2, 3, 1) 
                                    for s in [(56, 56), (28, 28), (14, 14), (7, 7)]]
@@ -395,10 +395,10 @@ def main():
             end_time = time.time()
             with open(os.path.join(output_dir, 'inference_times.txt'), 'a') as f:
                 f.write(f"{img_name[0]} {end_time - start_time:.4f}\n")
-            # 获取所有层的特征
+            # features of every level
             features_list = [features[0].permute(1, 2, 0) for features in combined_features]  # [H, W, D]
             
-            # 保存原始图像和真实标签（只保存一次）
+            # save the image and its label (once)
             img = x[0].cpu().permute(1, 2, 0).numpy()
             img = (img * np.array([0.229, 0.224, 0.225]) + np.array([0.485, 0.456, 0.406]))
             img = np.clip(img, 0, 1)
@@ -407,7 +407,7 @@ def main():
                 img
             )
             
-            # 获取真实标签并保存
+            # read the label and save it
             target = y[0].numpy()
             plt.imsave(
                 os.path.join(output_dir, 'ground_truth', img_name[0]),
@@ -415,18 +415,18 @@ def main():
                 cmap='gray'
             )
             
-            # 对每种融合方法进行评估
+            # evaluate every fusion method
             for method in fusion_methods:
-                # 计算异常分数
+                # anomaly score
                 anomaly_map = calculate_anomaly_score(features_list, prototypes, patch_size, fusion_method=method, threshold=threshold)
                 
-                # 应用高斯滤波
+                # Gaussian filter
                 anomaly_map = gaussian_filter(anomaly_map, sigma=2)
                 
-                # 归一化到[0,1]范围
+                # normalise to [0, 1]
                 anomaly_map = (anomaly_map - anomaly_map.min()) / (anomaly_map.max() - anomaly_map.min())
                 
-                # 将异常图上采样到与标签相同的大小
+                # upsample the anomaly map to the size of the label
                 anomaly_map_resized = F.interpolate(
                     torch.from_numpy(anomaly_map).unsqueeze(0).unsqueeze(0),
                     size=target.shape,
@@ -434,33 +434,33 @@ def main():
                     align_corners=False
                 ).squeeze().numpy()
                 
-                # 保存上采样后的异常图
+                # save the upsampled anomaly map
                 plt.imsave(
                     os.path.join(output_dir, f'anomaly_maps_{method}', img_name[0]),
                     anomaly_map_resized,
                     cmap='jet'
                 )
                 
-                # 计算评估指标
+                # metrics
                 metrics = calculate_metrics(anomaly_map_resized, target, threshold)
                 all_metrics[method].append(metrics)
                 
-                # 收集预测和标签用于混淆矩阵
+                # predictions and labels for the confusion matrix
                 all_preds[method].extend((anomaly_map_resized > threshold).astype(np.uint8).flatten())
             
             all_targets.extend(target.flatten())
     
-    # 计算并打印每种方法的平均指标
+    # mean metrics of every method, printed
     print("\nEvaluation Results for Different Fusion Methods:")
     print("-" * 70)
     
-    # 创建结果汇总文件
+    # summary file of the results
     with open(os.path.join(output_dir, 'summary.txt'), 'w') as f:
         f.write("Evaluation Results Summary\n")
         f.write("=" * 50 + "\n\n")
         
         for method in fusion_methods:
-            # 计算平均指标
+            # mean metrics
             avg_metrics = {
                 metric: np.mean([m[metric] for m in all_metrics[method]])
                 for metric in all_metrics[method][0].keys()
@@ -475,18 +475,18 @@ def main():
                 print(f"{metric}: {value:.4f}")
                 f.write(f"{metric}: {value:.4f}\n")
             
-            # 确保预测和标签的维度匹配
+            # prediction and label must have the same shape
             preds = np.array(all_preds[method])
             targets = np.array(all_targets)
             
-            # 绘制混淆矩阵
+            # confusion matrix
             plot_confusion_matrix(
                 targets,
                 preds,
                 os.path.join(output_dir, f'confusion_matrix_{method}.png')
             )
             
-            # 保存详细评估结果
+            # save the detailed evaluation results
             with open(os.path.join(output_dir, f'evaluation_results_{method}.txt'), 'w') as method_f:
                 method_f.write(f"Evaluation Results for {method.upper()} Fusion:\n")
                 method_f.write("-" * 50 + "\n")

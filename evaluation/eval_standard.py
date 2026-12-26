@@ -37,6 +37,7 @@ from sklearn.cluster import KMeans
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 sys.path.insert(0, ROOT)
+import run_info
 if os.environ.get('TORCH_HUB_DIR'):              # optional: folder with the torch.hub cache (encoder code and weights), as in the training scripts
     torch.hub.set_dir(os.environ['TORCH_HUB_DIR'])
 DEV = 'cuda'
@@ -149,7 +150,7 @@ def load_checkpoints(pattern=CKPT_GLOB):
                 except UnicodeDecodeError:
                     continue
                 for line in lines:
-                    if '测试类别' in line:
+                    if run_info.is_test(line):       # the English label, or the Chinese one of runs made with the original scripts
                         cat = line.split(':')[1].strip()
                 if cat:
                     break

@@ -1,6 +1,6 @@
 # Changes made to the research code for this release
 
-Only paths and command-line handling were changed; no numerical code was touched.
+Paths, command-line handling, the loading of the frozen encoders and the reading of the training summary files were changed; no numerical code was touched. Comments, docstrings and messages are translated into English afterwards by translate_comments.py.
 
 - import os: 1
 - hub cache folder from TORCH_HUB_DIR: 1
@@ -52,11 +52,17 @@ Only paths and command-line handling were changed; no numerical code was touched
 - checkpoint folder: 1
 - output folder: 1
 - import sys: 1
+- category label of the training summary read through run_info: 2
+- category label of the training summary read through run_info: 2
+- import run_info: 1
 - hub cache folder: the line moved to the top of dinov2Projection.py: 1
 - DINOv2 loading through dinov2Projection.load_dinov2_vits14(): 1
 - checkpoint folder: 1
 - output folder: 1
 - import sys: 1
+- category label of the training summary read through run_info: 2
+- category label of the training summary read through run_info: 2
+- import run_info: 1
 - hub cache folder: the line moved to the top of dinov2Projection.py: 1
 - DINOv2 loading through dinov2Projection.load_dinov2_vits14(): 1
 - checkpoint folder: 1
@@ -65,13 +71,24 @@ Only paths and command-line handling were changed; no numerical code was touched
 - VisA root (anomaly images and masks): 2
 - VisA root (normal images): 1
 - VisA roots from the environment: 1
+- category label of the training summary read through run_info: 2
+- category label of the training summary read through run_info: 2
+- import run_info: 1
 - hub cache folder: the line moved to the top of dinov2Projection.py: 1
 - DINOv2 loading through dinov2Projection.load_dinov2_vits14(): 1
 - checkpoint folder: 1
 - output folder: 1
 - import sys: 1
+- category label of the training summary read through run_info: 1
+- category label of the training summary read through run_info: 1
+- import run_info: 1
 - hub cache folder: the line moved to the top of dinov2Projection.py: 1
 - DINOv2 loading through dinov2Projection.load_dinov2_vits14(): 1
 - checkpoint folder: 1
 - output folder: 1
 - import sys: 1
+- category label of the training summary read through run_info: 1
+- category label of the training summary read through run_info: 1
+- import run_info: 1
+- run_info.py added: labels of the training summary files (read in English and in the original Chinese)
+- Chinese comments, docstrings and messages translated into English: 1139 tokens in 20 files (translation table kept with the release scripts of the authors)
